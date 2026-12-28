@@ -19,10 +19,10 @@ GitHub keeps every release with its zip and notes, and CurseForge lists every fi
 
 ## Before the first upload
 
-- **CurseForge project ID:** add the line `## X-Curse-Project-ID: 123456` to `AyaUI.toc`, with the ID from the project page.
+- **CurseForge project ID:** already in `AyaUI.toc`, as `## X-Curse-Project-ID`.
 - **CurseForge token:** in the GitHub repository, go to Settings > Secrets and variables > Actions and add it as `CF_API_KEY`. It never goes in a file.
 
-Without these two, a tag only makes a GitHub release. After adding them, make a new version to test the upload.
+Without the token, a tag only makes a GitHub release.
 
 ## By hand
 
