@@ -239,7 +239,7 @@ You can open the settings in combat. Your bars, opacity, colors and cooldown ico
 
 - **Mouseover macros.** The target and focus boxes, and the slim bars above them, work like the default frames: left-click targets, right-click opens the menu, and `[@mouseover]` macros work on them.
 - **LibSharedMedia.** Textures and fonts from your other addons appear on the Style page.
-- **Does it die.** Its kill markers can be placed on AyaUI. In that addon's advanced settings, use `MyHUDTarget` and `MyHUDFocus` as the health bars and `MyHUDKillSpot` as the icon spot.
+- **Does it die.** Its kill markers can be placed on AyaUI. In that addon's Advanced tab, set **Target health bar** to `MyHUDTarget`, **Kill icon spot** to `MyHUDKillSpot` (target only) and **Focus health bar** to `MyHUDFocus`. The focus kill icon is placed and sized on its Focus tab.
 
 ## Known limits
 
