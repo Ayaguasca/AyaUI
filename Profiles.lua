@@ -18,6 +18,7 @@ local DEFAULTS = {
   boxWidth = 150, boxH = 14, castH = 10, boxGap = 10, classColors = true,
   threat = true,                        -- mobs and bosses: health colored by threat, in a group
   barText = "Number and percent", boxText = "Number and percent",
+  nameAbove = true,                     -- level and name on a line above the health bar, or inside it
   castBelow = true,                     -- health, then timers and buffs, then the cast bar
   texture = "Flat", border = "Thin", font = "Game font", textSize = 11,
   colors = {

@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.1.1"
+ns.VERSION = "1.2.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -953,9 +953,6 @@ local function BuildBox(unit, label)
   box.level = NewText(box.health, "LEFT", 4)
   box.hp = NewText(box.health, "RIGHT", -4)
   box.name = NewText(box.health, "LEFT")
-  box.name:ClearAllPoints()
-  box.name:SetPoint("LEFT", box.level, "RIGHT", 4, 0)
-  box.name:SetPoint("RIGHT", box.hp, "LEFT", -4, 0)
   box.name:SetJustifyH("LEFT")
   box.name:SetWordWrap(false)
   -- the second one is only used by the test and move previews
@@ -990,7 +987,11 @@ local function CastDrop()
   return db.castBelow and row > 0 and row + 8 or db.gap
 end
 
-local function BoxHeight() return db.boxH + CastDrop() + db.castH end
+-- The line for the level and name, 0 when they share the health bar with the numbers.
+local function BoxFont() return math.max(8, db.textSize - 1) end
+local function NameHeight() return db.nameAbove and BoxFont() + 4 or 0 end
+
+local function BoxHeight() return NameHeight() + db.boxH + CastDrop() + db.castH end
 
 -- What the row hangs from
 local function RowOwner(box) return db.castBelow and box.health or box end
@@ -1009,14 +1010,24 @@ end
 local boxSize                           -- what the boxes were last laid out with
 local function LayoutBoxes()
   if not Locked() then
-    boxSize = { width = db.boxWidth, health = db.boxH, cast = db.castH, drop = CastDrop() }
+    boxSize = { width = db.boxWidth, name = NameHeight(), health = db.boxH, cast = db.castH, drop = CastDrop() }
     for _, box in ipairs(boxes) do box:SetSize(db.boxWidth, BoxHeight()) end
   end
   if not boxSize then return end                         -- logged in during a fight
   local width, healthH, castH, drop = boxSize.width, boxSize.health, boxSize.cast, boxSize.drop
   for _, box in ipairs(boxes) do
     box.health:ClearAllPoints()
-    box.health:SetPoint("TOPLEFT", box, "TOPLEFT")
+    box.health:SetPoint("TOPLEFT", box, "TOPLEFT", 0, -boxSize.name)
+    box.level:ClearAllPoints()
+    box.name:ClearAllPoints()
+    if boxSize.name > 0 then                            -- a line of their own, as wide as the box
+      box.level:SetPoint("BOTTOMLEFT", box.health, "TOPLEFT", 1, 2)
+      box.name:SetPoint("RIGHT", box.health, "TOPRIGHT", -1, boxSize.name / 2)
+    else
+      box.level:SetPoint("LEFT", box.health, "LEFT", 4, 0)
+      box.name:SetPoint("RIGHT", box.hp, "LEFT", -4, 0)
+    end
+    box.name:SetPoint("LEFT", box.level, "RIGHT", 4, 0)
     box.health:SetSize(width, healthH)
     StyleBar(box.health, ENEMY, healthH)
     if box.killSpot then                                -- above the box, clear of your timers
@@ -1033,7 +1044,7 @@ local function LayoutBoxes()
       SetFont(cast.text, math.max(8, math.min(db.textSize - 2, castH)))
     end
     box.cast:Hide()                                     -- picked up again on the next update
-    for _, t in ipairs({ box.level, box.name, box.hp }) do SetFont(t, math.max(8, db.textSize - 1)) end
+    for _, t in ipairs({ box.level, box.name, box.hp }) do SetFont(t, BoxFont()) end
   end
 end
 

@@ -98,6 +98,7 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 | Class colors on players | Players get their class color. Off, friends are green and enemies red. | On |
 | Their targets too | The slim bars that show who your target and focus are targeting. Gold edge: it's you. | On |
 | Cast bar below the timers and buffs | Off, the cast bar sits right under the health bar. | On |
+| Names above the health bar | The level and name get a line of their own, so long names fit. Off, they share the health bar with the numbers. | On |
 | Health turns yellow, then red, when low | Colors your own health bar as you drop. | On |
 | Show a spell's mana cost while casting | Marks the part of your mana bar the current cast will use. Only for classes with a mana bar. | On |
 

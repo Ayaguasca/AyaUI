@@ -1,6 +1,10 @@
 # Changelog
 
-Every version of AyaUI, newest first. Versions before 1.1.1 were private test versions and aren't available for download.
+Every version of AyaUI, newest first. Versions before 1.2.0 were private test versions and aren't available for download.
+
+## 1.2.0 - 2026-12-28
+
+- The level and name in the target and focus boxes now sit above the health bar, so the health numbers no longer cut the name off. The new setting "Names above the health bar" on the Bars page puts them back inside.
 
 ## 1.1.1 - 2026-12-28
 

@@ -49,7 +49,7 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 - **Show and order:** which of your bars show, and in what order.
 - **Sizes:** width, the height of each bar, and the space between them. The target and focus boxes have their own.
 - **Opacity:** see-through bars, text or both. "Health turns solid when you're low" brings your health bar back when it matters, at a health you choose.
-- **Class colors, their targets, cast bar position, low-health colors**, and a preview of what your current cast will cost in mana.
+- **Class colors, their targets, name and cast bar position, low-health colors**, and a preview of what your current cast will cost in mana.
 
 ### Style
 

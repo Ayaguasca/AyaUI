@@ -522,6 +522,8 @@ local function Bars(p)
     function() return ns.db.totOn end, function(v) ns.db.totOn = v end)
   Checkbox(p, "Cast bar below the timers and buffs", LEFT, 382,
     function() return ns.db.castBelow end, function(v) ns.db.castBelow = v end)
+  Checkbox(p, "Names above the health bar", LEFT, 408,
+    function() return ns.db.nameAbove end, function(v) ns.db.nameAbove = v end)
   Heading(p, "Your bars", RIGHT, 12)
   Slider(p, "Width", RIGHT, 34, 5, "width")
   Slider(p, "Health height", RIGHT, 72, 1, "healthH")
@@ -542,11 +544,11 @@ local function Bars(p)
   Checkbox(p, "Health turns solid when you're low", RIGHT, y + 126,
     function() return ns.db.healthSolid end, function(v) ns.db.healthSolid = v end)
   Slider(p, "Fully solid at this health", RIGHT, y + 150, 0.05, "healthSolidAt")
-  Heading(p, "Your bars' behavior", LEFT, 416)
-  Checkbox(p, "Health turns yellow, then red, when low", LEFT, 436,
+  Heading(p, "Your bars' behavior", LEFT, 436)
+  Checkbox(p, "Health turns yellow, then red, when low", LEFT, 455,
     function() return ns.db.healthWarn end, function(v) ns.db.healthWarn = v end)
   if ns.Find(ns.BARS, "mana") then
-    Checkbox(p, "Show a spell's mana cost while casting", LEFT, 460,
+    Checkbox(p, "Show a spell's mana cost while casting", LEFT, 478,
       function() return ns.db.manaCost end, function(v) ns.db.manaCost = v end)
   end
 end
