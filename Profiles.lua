@@ -31,6 +31,7 @@ local DEFAULTS = {
   debuffSize = 20, debuffSide = "Below",
   totOn = true,
   barAlpha = 1, textAlpha = 1, totalAlpha = 1, healthSolid = true,
+  barOwn = {},                          -- bars with an opacity of their own: id = { barAlpha, textAlpha }
   healthSolidAt = 0.30,                 -- fully solid from this much health down; fades in over the 0.20 above
   cdOwn = false,                        -- cooldowns in a spot of their own, or beside your bars
   controlOn = true, controlSize = 26,
@@ -313,6 +314,7 @@ end
 
 local POINTS = { "CENTER", "TOP", "BOTTOM", "LEFT", "RIGHT", "TOPLEFT", "TOPRIGHT", "BOTTOMLEFT", "BOTTOMRIGHT" }
 local FAR = 10000
+local BAR_IDS = { "health", "mana", "eclipse", "combo", "energy", "power", "snd", "swing" }
 
 local function Pair(v) return type(v) == "table" and Number(v[1], -FAR, FAR) and Number(v[2], -FAR, FAR)
   and { Number(v[1], -FAR, FAR), Number(v[2], -FAR, FAR) } or nil end
@@ -336,6 +338,14 @@ local function CleanLayout(from)
       elseif k == "pos" then
         t.pos = {}
         for piece in pairs(usual) do t.pos[piece] = Pair(v[piece]) end
+      elseif k == "barOwn" then
+        t.barOwn = {}
+        for _, id in ipairs(BAR_IDS) do
+          local own = v[id]
+          if type(own) == "table" then
+            t.barOwn[id] = { barAlpha = Number(own.barAlpha, 0, 1), textAlpha = Number(own.textAlpha, 0, 1) }
+          end
+        end
       elseif k == "colors" then
         t.colors = {}
         for name in pairs(usual) do

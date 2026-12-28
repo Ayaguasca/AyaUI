@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.2.0"
+ns.VERSION = "1.3.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -234,9 +234,15 @@ local function SetFont(text, size)
   if not text:SetFont(fontPath, size, "OUTLINE") then text:SetFont(GAME_FONT, size, "OUTLINE") end
 end
 
--- Your own bars can be see-through. The number on them has its own setting.
-local function BarAlpha() return db.barAlpha * db.totalAlpha end
-local function TextAlpha() return db.textAlpha * db.totalAlpha end
+-- Your own bars can be see-through. The number on them has its own setting, and so can each bar.
+local function BarAlpha(id)
+  local own = db.barOwn[id]
+  return (own and own.barAlpha or db.barAlpha) * db.totalAlpha
+end
+local function TextAlpha(id)
+  local own = db.barOwn[id]
+  return (own and own.textAlpha or db.textAlpha) * db.totalAlpha
+end
 
 local function StyleBar(bar, color, height, alpha)
   alpha = alpha or 1
@@ -391,12 +397,13 @@ end
 
 local function LayoutBars()
   local c, w, y = db.colors, db.width, 0
+  local id
   local function place(bar, color, h, shown)
     bar:ClearAllPoints()
     bar:SetPoint("TOPLEFT", root, "TOPLEFT", 0, -y)
     bar:SetSize(w, h)
-    StyleBar(bar, color, h, BarAlpha())
-    if bar.text then bar.text:SetAlpha(TextAlpha()) end
+    StyleBar(bar, color, h, BarAlpha(id))
+    if bar.text then bar.text:SetAlpha(TextAlpha(id)) end
     bar:SetShown(shown)
     if shown then y = y + h + db.gap end
   end
@@ -407,6 +414,7 @@ local function LayoutBars()
     end
   end
   for _, e in ipairs(db.bars) do
+    id = e.id
     if e.id == "health" then
       place(bars.health, c.health, db.healthH, e.on)
       SetFont(bars.health.text, math.max(db.textSize, math.floor(db.healthH * 0.7)))     -- easy to read at a glance
@@ -419,7 +427,7 @@ local function LayoutBars()
       bars.cost:SetPoint("BOTTOMRIGHT", fill, "BOTTOMRIGHT")
       bars.cost:SetWidth(w)
       bars.cost:SetStatusBarTexture(texturePath)
-      bars.cost:SetStatusBarColor(c.cost[1], c.cost[2], c.cost[3], 0.75 * BarAlpha())
+      bars.cost:SetStatusBarColor(c.cost[1], c.cost[2], c.cost[3], 0.75 * BarAlpha(id))
     elseif e.id == "eclipse" then
       bars.eclipseOn = e.on and ns.spec == "boomkin"
       place(bars.eclipse, c.eclipse, db.eclipseH, bars.eclipseOn)
@@ -440,9 +448,9 @@ local function LayoutBars()
         seg:ClearAllPoints()
         seg:SetPoint("TOPLEFT", root, "TOPLEFT", (i - 1) * (segW + segGap), -y)
         seg:SetSize(segW, db.comboH)
-        StyleBar(seg, c.combo, db.comboH, BarAlpha())
+        StyleBar(seg, c.combo, db.comboH, BarAlpha(id))
         seg.full:SetStatusBarTexture(texturePath)
-        seg.full:SetStatusBarColor(c.full[1], c.full[2], c.full[3], BarAlpha())
+        seg.full:SetStatusBarColor(c.full[1], c.full[2], c.full[3], BarAlpha(id))
         seg:SetShown(e.on)
       end
       if e.on then y = y + db.comboH + db.gap end
@@ -471,7 +479,7 @@ end
 local healthCurve, solidBack, solidText
 local function BuildHealthCurve()
   healthCurve, solidBack, solidText = nil, nil, nil
-  local alpha, textAlpha = BarAlpha(), TextAlpha()
+  local alpha, textAlpha = BarAlpha("health"), TextAlpha("health")
   local solid = db.healthSolid and (alpha < 1 or textAlpha < 1)
   if not (db.healthWarn or solid) then return end
   if not (UnitHealthPercent and C_CurveUtil and C_CurveUtil.CreateColorCurve) then return end

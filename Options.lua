@@ -68,7 +68,9 @@ local function Checkbox(page, label, x, y, get, set)
   b:SetScript("OnClick", function() set(not get()) ns.Apply() ns.RefreshOptions() end)
 end
 
-local function Slider(page, label, x, y, step, key)
+-- values: where the number lives, if that isn't the layout itself. It answers to [key] like a table.
+local function Slider(page, label, x, y, step, key, values)
+  local function from() return values or ns.db end
   local low, high = ns.LIMITS[key][1], ns.LIMITS[key][2]
   local s = CreateFrame("Slider", nil, page)
   s:SetOrientation("HORIZONTAL")
@@ -95,16 +97,16 @@ local function Slider(page, label, x, y, step, key)
   s:SetScript("OnValueChanged", function(_, v)
     v = math.floor(v / step + 0.5) * step
     show(v)
-    if quiet or ns.db[key] == v then return end
-    ns.db[key] = v
+    if quiet or from()[key] == v then return end
+    from()[key] = v
     ns.Apply()
   end)
   s:EnableMouseWheel(true)
-  s:SetScript("OnMouseWheel", function(_, d) s:SetValue(ns.db[key] + d * step) end)
+  s:SetScript("OnMouseWheel", function(_, d) s:SetValue(from()[key] + d * step) end)
   refreshers[#refreshers + 1] = function()
     quiet = true
-    s:SetValue(ns.db[key])
-    show(ns.db[key])
+    s:SetValue(from()[key])
+    show(from()[key])
     quiet = false
   end
 end
@@ -506,6 +508,64 @@ local HEIGHTS = {
   power = { nil, "powerH" }, swing = { "Swing timer height", "swingH" }, snd = { "Slice and Dice height", "sndH" },
 }
 
+-- The opacity sliders work on all your bars, or on the one picked here. A bar without its own
+-- numbers follows the rest.
+local fading                             -- the picked bar's id, nil for all of them
+local fades = setmetatable({}, {
+  __index = function(_, key)
+    local own = fading and ns.db.barOwn[fading]
+    return own and own[key] or ns.db[key]
+  end,
+  __newindex = function(_, key, v)
+    if not fading then ns.db[key] = v return end
+    local own = ns.db.barOwn[fading]
+    if not own then
+      own = { barAlpha = ns.db.barAlpha, textAlpha = ns.db.textAlpha }
+      ns.db.barOwn[fading] = own
+    end
+    own[key] = v
+    ns.RefreshOptions()
+  end,
+})
+
+local function FadePicker(p, x, y)
+  local row = CreateFrame("Frame", nil, p)
+  row:SetSize(COL - 62, 22)
+  row:SetPoint("TOPLEFT", x, -y)
+  Fill(row, "BACKGROUND", 0.16, 0.15, 0.22)
+  local value = Text(row, 12, "")
+  value:SetPoint("LEFT", 28, 0)
+  value:SetPoint("RIGHT", -28, 0)
+  value:SetWordWrap(false)
+  local function step(d)
+    local at, list = 0, {}                              -- 0 is all of them
+    for _, bar in ipairs(ns.BARS) do
+      if not bar.only or bar.only == ns.spec then
+        list[#list + 1] = bar.id
+        if bar.id == fading then at = #list end
+      end
+    end
+    fading = list[(at + d) % (#list + 1)]
+    ns.RefreshOptions()
+  end
+  Button(row, 22, 22, "<", function() step(-1) end):SetPoint("LEFT")
+  Button(row, 22, 22, ">", function() step(1) end):SetPoint("RIGHT")
+  row:EnableMouseWheel(true)
+  row:SetScript("OnMouseWheel", function(_, d) step(-d) end)
+  local undo = Button(p, 56, 22, "Reset", function()
+    if fading then ns.db.barOwn[fading] = nil end
+    ns.Apply()
+    ns.RefreshOptions()
+  end)
+  undo:SetPoint("LEFT", row, "RIGHT", 6, 0)
+  refreshers[#refreshers + 1] = function()
+    local bar = fading and ns.Find(ns.BARS, fading)
+    if bar and bar.only and bar.only ~= ns.spec then fading = nil end       -- another spec's bar
+    value:SetText(fading and ns.Find(ns.BARS, fading).name or "All bars")
+    undo:SetShown(fading ~= nil and ns.db.barOwn[fading] ~= nil)
+  end
+end
+
 local function Bars(p)
   Heading(p, "Show and order", LEFT, 12)
   OrderList(p, LEFT, 32, 5, function() return ns.db.bars end, function(e)
@@ -526,24 +586,25 @@ local function Bars(p)
     function() return ns.db.nameAbove end, function(v) ns.db.nameAbove = v end)
   Heading(p, "Your bars", RIGHT, 12)
   Slider(p, "Width", RIGHT, 34, 5, "width")
-  Slider(p, "Health height", RIGHT, 72, 1, "healthH")
-  local y = 110
+  Slider(p, "Health height", RIGHT, 68, 1, "healthH")
+  local y = 102
   for _, bar in ipairs(ns.BARS) do
     local height = HEIGHTS[bar.id]
     if height then
       Slider(p, height[1] or bar.name .. " height", RIGHT, y, 1, height[2])
-      y = y + 38
+      y = y + 34
     end
   end
   Slider(p, "Space between bars", RIGHT, y, 1, "gap")
-  y = math.max(y + 46, 234)
+  y = math.max(y + 42, 234)
   Heading(p, "Opacity of your bars", RIGHT, y)
-  Slider(p, "Bars", RIGHT, y + 22, 0.05, "barAlpha")
-  Slider(p, "Text", RIGHT, y + 58, 0.05, "textAlpha")
-  Slider(p, "Total (bars and text)", RIGHT, y + 94, 0.05, "totalAlpha")
-  Checkbox(p, "Health turns solid when you're low", RIGHT, y + 126,
+  FadePicker(p, RIGHT, y + 21)
+  Slider(p, "Bars", RIGHT, y + 48, 0.05, "barAlpha", fades)
+  Slider(p, "Text", RIGHT, y + 82, 0.05, "textAlpha", fades)
+  Slider(p, "Total (all bars and text)", RIGHT, y + 116, 0.05, "totalAlpha")
+  Checkbox(p, "Health turns solid when you're low", RIGHT, y + 147,
     function() return ns.db.healthSolid end, function(v) ns.db.healthSolid = v end)
-  Slider(p, "Fully solid at this health", RIGHT, y + 150, 0.05, "healthSolidAt")
+  Slider(p, "Fully solid at this health", RIGHT, y + 168, 0.05, "healthSolidAt")
   Heading(p, "Your bars' behavior", LEFT, 436)
   Checkbox(p, "Health turns yellow, then red, when low", LEFT, 455,
     function() return ns.db.healthWarn end, function(v) ns.db.healthWarn = v end)

@@ -1,6 +1,10 @@
 # Changelog
 
-Every version of AyaUI, newest first. Versions before 1.2.0 were private test versions and aren't available for download.
+Every version of AyaUI, newest first. Versions before 1.3.0 were private test versions and aren't available for download.
+
+## 1.3.0 - 2026-12-28
+
+- Each of your bars can have its own opacity. On the Bars page, pick a bar under "Opacity of your bars" and move the sliders. "Reset" makes it follow the other bars again.
 
 ## 1.2.0 - 2026-12-28
 

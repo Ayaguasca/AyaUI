@@ -106,9 +106,10 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 
 | Setting | What it does | Starts as |
 |---|---|---|
+| All bars, or one bar | Use the arrows to pick what the Bars and Text sliders change. A bar with its own numbers no longer follows the rest, until you press Reset. | All bars |
 | Bars | How solid the bars are. | 100% |
 | Text | How solid the numbers are. | 100% |
-| Total (bars and text) | Fades both together, down to 10%. | 100% |
+| Total (all bars and text) | Fades everything together, down to 10%, including bars with their own numbers. | 100% |
 | Health turns solid when you're low | Brings a see-through health bar back when you need to see it. | On |
 | Fully solid at this health | The health where it's completely solid. It starts fading in 20 points above that. | 30% |
 
