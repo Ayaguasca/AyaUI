@@ -1,0 +1,24 @@
+## Interface: 16001
+## Title: AyaUI
+## Notes: A compact HUD for every class: your bars, target and focus boxes, timers and cooldowns. Off on each character until you type /aya.
+## Author: Ayaguasca
+## IconTexture: Interface\AddOns\AyaUI\Media\icon
+## Version: 1.1.1
+## X-License: All Rights Reserved
+## OptionalDeps: PocketsHUD
+## SavedVariables: AyaUIProfiles
+## SavedVariablesPerCharacter: AyaUIDB, AyaUIChar
+
+Data.lua
+Classes\Druid.lua
+Classes\Hunter.lua
+Classes\Mage.lua
+Classes\Paladin.lua
+Classes\Priest.lua
+Classes\Rogue.lua
+Classes\Shaman.lua
+Classes\Warlock.lua
+Classes\Warrior.lua
+Profiles.lua
+AyaUI.lua
+Options.lua

@@ -1,0 +1,1 @@
+A compact, movable HUD for all nine classes: your bars, cooldowns, target and focus boxes, debuff timers and threat colors, with a setup for every spec.

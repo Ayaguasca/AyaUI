@@ -1,0 +1,5 @@
+.release/
+RELEASE_NOTES.md
+WTF/
+*.zip
+.env

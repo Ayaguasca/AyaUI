@@ -1,0 +1,102 @@
+# Changelog
+
+Every version of AyaUI, newest first. Versions before 1.1.1 were private test versions and aren't available for download.
+
+## 1.1.1 - 2026-12-28
+
+First version prepared for release.
+
+- New logo and icon: an A with a health bar across it.
+- The note about your role on the General page now describes your own class.
+- The timers for friendly targets are now called "Show your heals and buffs on friends", because some classes track blessings there.
+- Clearer wording in the addon list, the settings and the error message.
+
+## 1.1.0 - 2026-12-28
+
+- All nine classes are supported. New: hunter, mage, paladin, priest, shaman, warlock and warrior, with a starting list of cooldowns, debuffs and buffs for each spec.
+- Druids have a third spec, Feral, with a bar for energy or rage and one for combo points.
+- Warriors have a rage bar.
+- Racials with a cooldown can be tracked on every class.
+
+## 1.0.2 - 2026-12-28
+
+- Threat colors: in a group, the health bars of mobs in the target and focus boxes show your threat. The colors are flipped for tanks, and you can set your role by hand.
+- Bars and boxes can show the number, the percent, the total or a mix. They start with number and percent.
+
+## 1.0.1 - 2026-12-28
+
+- You choose for each cooldown icon whether it's clickable, with buttons for all or none. This replaces the single setting from 1.0.0.
+
+## 1.0.0 - 2026-12-28
+
+- One addon for several classes, starting with druid and rogue. It grew out of two separate private addons.
+- New Profiles page. Each spec has its own lists, and a layout can be shared by all classes or belong to one class or one spec.
+- Your spec is picked from your talents, or by hand.
+- Setup codes, to copy a layout or a whole setup.
+- Cooldown icons can be clicked to use them.
+- AyaUI stays off on each character until you turn it on with `/aya`.
+
+## 0.7.2 - 2026-12-28
+
+- The enemy cast bar sits below the timers and buffs, with a setting to put it back under the health bar.
+
+## 0.7.1 - 2026-12-28
+
+- Your own crowd control shows first among the orange control icons, no longer in your debuff timers.
+
+## 0.7.0 - 2026-12-28
+
+- Unlock and Lock replace the Move mode. While unlocked, you drag the pieces themselves.
+
+## 0.6.1 - 2026-12-28
+
+- New slider for the health at which see-through bars turn fully solid.
+
+## 0.6.0 - 2026-12-28
+
+- Opacity for bars, text and both together. A see-through health bar turns solid when you're low.
+- Cooldown icons can be lined up vertically or horizontally, beside your bars or in a spot of their own.
+- The settings can be opened and used in a fight.
+
+## 0.5.1 - 2026-12-27
+
+- A slim bar shows who your focus is targeting.
+
+## 0.5.0 - 2026-12-27
+
+- A slim bar shows who your target is targeting, with a gold edge when it's you.
+
+## 0.4.0 - 2026-12-27
+
+- A grid on the Cooldowns page to put each icon exactly where you want it.
+- Lists can be reordered by dragging.
+- Stuns, fears, polymorphs, roots and silences from anyone show on enemy targets, with an orange edge.
+
+## 0.3.1 - 2026-12-27
+
+- The target and focus health bars have names, so the addon "Does it die" can put its kill markers on them.
+
+## 0.3.0 - 2026-12-26
+
+- The mana bar shows what the current cast will cost.
+- The row above your bars shows Mana Tide, Power Infusion and Grounding Totem, and up to four other short buffs.
+
+## 0.2.1 - 2026-12-26
+
+- Heals and shields from other classes show in the row above your bars.
+
+## 0.2.0 - 2026-12-26
+
+- Trinkets, potions, runes, healthstones and items you add yourself can be tracked with your cooldowns.
+
+## 0.1.2 - 2026-12-26
+
+- Renamed to AyaUI, with the command `/aya`.
+
+## 0.1.1 - 2026-12-26
+
+- Timers for your heals on friendly targets start switched off.
+
+## 0.1.0 - 2026-12-26
+
+- First version, for Resto and Boomkin druids: your bars, cooldown icons, target and focus boxes, debuff timers and buffs on you, with separate settings for each spec.

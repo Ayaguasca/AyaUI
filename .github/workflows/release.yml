@@ -1,0 +1,23 @@
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the version and write the patch notes
+        run: .github/scripts/release-notes.sh "$GITHUB_REF_NAME"
+      # The exact version of the packager, because it gets the CurseForge token. This one is v2.7.0.
+      - uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
