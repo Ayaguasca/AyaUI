@@ -95,7 +95,7 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 
 ## Good to know
 
-- **Version 1 is new, and parts of it still need testing in the real game.** It grew out of a druid HUD and a rogue HUD that have been played. Still to be tested: Feral druids, the other seven classes, automatic spec switching, threat colors and clickable icons. Reports are very welcome.
+- **Version 1 is new, and parts of it still need testing in the real game.** It grew out of a druid HUD and a rogue HUD that have been played. Still to be tested: Feral druids, the other seven classes and threat colors. Reports are very welcome.
 - **Threat on raid bosses is unconfirmed.** If the game hides a boss's threat, its bar is gray, or never turns yellow.
 - **During a fight** the game locks the target and focus boxes. Changes to those, the timers and the buff row follow when it's over.
 - AyaUI's own text is in English only.

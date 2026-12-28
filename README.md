@@ -243,7 +243,7 @@ You can open the settings in combat. Your bars, opacity, colors and cooldown ico
 
 ## Known limits
 
-- **Version 1 is new, and parts of it still need testing in the real game.** It grew out of a druid HUD and a rogue HUD that have been played. Still to be tested: Feral druids, the other seven classes, automatic spec switching, threat colors and clickable icons. Everything is tested in a simulator of the game's addon system first.
+- **Version 1 is new, and parts of it still need testing in the real game.** It grew out of a druid HUD and a rogue HUD that have been played. Still to be tested: Feral druids, the other seven classes and threat colors. Everything is tested in a simulator of the game's addon system first.
 - **Threat on raid bosses is unconfirmed.** If the game hides a boss's threat, its bar is gray, or never turns yellow.
 - **The game hides many combat values from addons.** AyaUI can show your health and an enemy's health, but it can't read or react to the exact numbers. That's also why enemy buffs are picked by length and not by name.
 - **Spell lists may have gaps.** The game keeps changing. If something is missing or wrong, please report it.
