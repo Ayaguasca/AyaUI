@@ -39,7 +39,8 @@ local DEFAULTS = {
   buffs = true, buffShort = true, buffSize = 18, buffMax = 3,
   buffLine = false,                     -- enemy buffs on a line of their own, or sharing one with your timers
   mineOn = true, mineSize = 20, mineOther = true,
-  pos = { cooldowns = { 0, 0 }, target = { 0, 50 }, focus = { 0, 50 }, tot = { 0, 0 }, focustot = { 0, 0 }, mine = { 0, 0 } },
+  harmOn = true, harmMax = 4, harmKind = "All",      -- debuffs on you
+  pos = { cooldowns = { 0, 0 }, target = { 0, 50 }, focus = { 0, 50 }, tot = { 0, 0 }, focustot = { 0, 0 }, mine = { 0, 0 }, harm = { 0, 0 } },
 }
 ns.DEFAULTS = DEFAULTS
 
@@ -49,7 +50,7 @@ local LIMITS = {
   manaH = { 6, 40 }, eclipseH = { 4, 30 }, comboH = { 4, 30 }, energyH = { 6, 40 }, powerH = { 6, 40 }, swingH = { 1, 20 }, sndH = { 6, 30 },
   boxWidth = { 80, 300 }, boxH = { 8, 40 }, castH = { 6, 30 }, boxGap = { 0, 80 }, textSize = { 8, 20 },
   cdSize = { 12, 60 }, debuffSize = { 12, 60 }, controlSize = { 12, 60 }, mineSize = { 12, 60 }, buffSize = { 10, 40 },
-  buffMax = { 1, 12 }, barAlpha = { 0, 1 }, textAlpha = { 0, 1 }, totalAlpha = { 0.1, 1 }, healthSolidAt = { 0.1, 0.8 },
+  buffMax = { 1, 12 }, harmMax = { 1, 8 }, barAlpha = { 0, 1 }, textAlpha = { 0, 1 }, totalAlpha = { 0.1, 1 }, healthSolidAt = { 0.1, 0.8 },
 }
 ns.LIMITS = LIMITS
 
@@ -332,6 +333,7 @@ local function CleanLayout(from)
       elseif type(v) == "boolean" then t[k] = v
       elseif k == "point" or k == "relPoint" then t[k] = OneOf(v, POINTS)
       elseif k == "border" then t[k] = OneOf(v, ns.BORDERS)
+      elseif k == "harmKind" then t[k] = OneOf(v, ns.HARM)
       elseif k == "debuffSide" then t[k] = OneOf(v, ns.SIDES)
       elseif k == "barText" or k == "boxText" then t[k] = OneOf(v, ns.NUMBERS)
       elseif type(v) == "string" then t[k] = #v <= 100 and not v:find("[|%c]") and v or nil

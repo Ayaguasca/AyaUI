@@ -10,6 +10,7 @@
 - **Timers on enemies:** your debuffs, their short buffs, and stuns, fears, roots and silences from anyone.
 - **Who they're targeting:** a slim bar above each box, with a gold edge when it's you.
 - **Buffs on you:** your procs and defensives, plus heals and shields from other players.
+- **Debuffs on you:** boss debuffs, crowd control and Recently Bandaged, all of them or only the ones from bosses.
 - **Threat colors in a group:** the mob's health bar goes from green to red as you get close to pulling it. For tanks it's flipped: red means you've lost it.
 
 AyaUI doesn't move or hide Blizzard's frames, and it doesn't replace your raid frames. Mouseover macros work on the target and focus boxes.
@@ -77,6 +78,7 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 
 - Which of your own buffs, and which heals and shields from others, show above your bars.
 - **Also any other short buff** adds up to four more, like trinket procs.
+- **Debuffs on you:** show all of them or only the ones from bosses, and choose how many.
 
 ### Profiles
 

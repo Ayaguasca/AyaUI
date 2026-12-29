@@ -824,6 +824,12 @@ local function Mine(p)
   Note(p, "Up to 4 that last a minute or less, like trinket procs or Blessing of Freedom. Not the ones you unticked.", RIGHT, 62)
   Slider(p, "Icon size", RIGHT, 100, 1, "mineSize")
   Note(p, "Your own, plus heals and shields on you from anyone. They sit just above your bars. Totem buffs show without a countdown.", RIGHT, 142)
+  Heading(p, "Debuffs on you", RIGHT, 206)
+  Checkbox(p, "Show them at the right end", RIGHT, 228,
+    function() return ns.db.harmOn end, function(v) ns.db.harmOn = v end)
+  Picker(p, "Which ones", RIGHT, 258, "harmKind", function() return ns.HARM end)
+  Slider(p, "Most to show at once", RIGHT, 308, 1, "harmMax")
+  Note(p, "Red edge. All includes Recently Bandaged. The game doesn't let addons pick single debuffs on you.", RIGHT, 350)
 end
 
 -- What "this spec" is called, like "Resto druid"

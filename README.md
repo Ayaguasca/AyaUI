@@ -23,6 +23,7 @@ A compact HUD for **World of Warcraft: Forever** that puts what you need in a fi
 - **Timers on enemies.** Your own debuffs, the enemy's short buffs (blue edge), and stuns, fears, roots and silences from anyone (orange edge).
 - **Who they're targeting.** A slim bar above each box, with a gold edge when it's you.
 - **Buffs on you.** Your procs and defensives, plus heals and shields from other players, in a row above your bars.
+- **Debuffs on you.** Boss debuffs, crowd control and Recently Bandaged, at the right end of that row.
 - **Threat colors.** In a group, a mob's health bar shows whether you're about to pull it or, as a tank, about to lose it.
 
 AyaUI doesn't move or hide Blizzard's own frames, and it doesn't replace your raid frames.
@@ -181,9 +182,12 @@ The row of icons just above your bars.
 | Buffs on you and order | Your own procs and defensives, plus heals and shields from other players. | Depends on the spec |
 | Show this row | Turns the whole row on or off. | On |
 | Also any other short buff | Up to four other buffs of a minute or less, like trinket procs. Never the ones you unticked. | On |
-| Icon size | 12 to 60. | 20 |
+| Icon size | 12 to 60. Also for the debuffs on you. | 20 |
+| Debuffs on you: Show them at the right end | Debuffs on you, with a red edge, from the right end of the same row. | On |
+| Which ones | All, or only the ones the game marks as coming from a boss. All includes Recently Bandaged. | All |
+| Most to show at once | 1 to 8. | 4 |
 
-Totem buffs have no time of their own, so they show without a countdown.
+Totem buffs have no time of their own, so they show without a countdown. The game doesn't let addons pick single debuffs on you, so there's no list to choose from.
 
 ### Profiles
 

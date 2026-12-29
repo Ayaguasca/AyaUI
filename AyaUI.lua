@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.3.0"
+ns.VERSION = "1.4.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -30,6 +30,7 @@ ns.PRESETS = {
 }
 ns.BORDERS = { "None", "Thin", "Thick", "Ornate" }
 ns.SIDES = { "Right", "Left", "Above", "Below" }
+ns.HARM = { "All", "From bosses" }
 ns.NUMBERS = { "Number and percent", "Number", "Percent", "Number / total", "Number / total and percent" }
 ns.ROLES = { "Automatic", "Tank", "Healer or damage" }
 
@@ -1390,6 +1391,49 @@ local function LayoutMine()
   end)
 end
 
+-- Debuffs on you, from the right end of the same line. The game doesn't let addons pick these by
+-- spell, so nobody can build a "move now" alarm, only by kind.
+local harm = { buttons = {}, samples = {} }
+ns.harm = harm
+local HARM_SAMPLES = { { id = 11196 }, { id = 6788 } }       -- Recently Bandaged, Weakened Soul
+
+local function LayoutHarm()
+  local size = db.mineSize
+  local filters = { isBossAura = db.harmKind == "From bosses" or nil }
+  local layout = { elementSpacing = 2, elementWidth = size, elementHeight = size }
+  local c = harm.auras
+  if not c then
+    c = CreateFrame("AuraContainer", nil, harm.frame, "CustomAuraContainerTemplate")
+    c:SetSize(1, 1)
+    c:SetPoint("BOTTOMRIGHT", harm.frame, "BOTTOMRIGHT")
+    c:SetUnit("player")
+    local flow = AnchorUtil and AnchorUtil.FlowDirection
+    if flow then
+      c:SetFlowLayoutAnchorPoint("BOTTOMRIGHT")
+      c:SetFlowLayoutGrowthDirection(flow.Left, flow.Up)
+    end
+    c:AddAuraGroup("harm", "HARMFUL", {
+      maxFrameCount = db.harmMax,
+      candidateFilters = filters,
+      layout = layout,
+      initializeFrame = function(button) Try("debuff icon", DressAuraButton, harm.buttons, button, size, ENEMY[1], ENEMY[2], ENEMY[3]) end,
+    })
+    harm.auras = c
+  end
+  harm.frame:SetSize(db.harmMax * (size + 2) - 2, size)
+  c:SetAuraGroupEnabled("harm", db.harmOn)
+  c:SetAuraGroupMaxFrameCount("harm", db.harmMax)
+  c:SetAuraGroupCandidateFilters("harm", filters)
+  c:SetAuraGroupLayout("harm", layout)
+  for _, entry in ipairs(harm.buttons) do SizeAuraButton(entry, size) end
+  local shown = {}
+  for i = 1, db.harmOn and math.min(db.harmMax, #HARM_SAMPLES) or 0 do shown[i] = HARM_SAMPLES[i] end
+  LayoutSamples(harm.samples, harm.frame, shown, size, ENEMY[1], ENEMY[2], ENEMY[3], function(s, offset)
+    s:ClearAllPoints()
+    s:SetPoint("BOTTOMRIGHT", harm.frame, "BOTTOMRIGHT", -offset, 0)
+  end)
+end
+
 ---------------------------------------------------------------------------
 -- Eclipse: a buff on you, one stack per charge. The game fills the bar itself, so it
 -- works while the count is hidden from us. It covers the empty bar while it's up.
@@ -1847,6 +1891,7 @@ local function Preview(now)
     bars.snd.text:SetText(left > 0 and math.ceil(left) or "Slice and Dice")
   end
   RunSamples(mine.samples, now, 5)
+  RunSamples(harm.samples, now)
   for i, box in ipairs(boxes) do
     local canKick = i == 1
     local friend = canKick and ns.class.healers and ns.class.healers[ns.spec] and db.hotsOn
@@ -1920,6 +1965,7 @@ local function SetPreview()
   if ecl.frame then ecl.frame:SetAlpha(on and 0 or 1) end
   if snd.frame then snd.frame:SetAlpha(on and 0 or 1) end
   if mine.auras then mine.auras:SetAlpha(on and 0 or 1) end
+  if harm.auras then harm.auras:SetAlpha(on and 0 or 1) end
   if not on then
     if uses.eclipse then bars.eclipse:SetValue(0) end
     if uses.mana then bars.cost:Hide() end
@@ -1930,9 +1976,10 @@ local function SetPreview()
       bars.snd.text:SetText("Slice and Dice")
     end
     -- it would shine through the running timer on a see-through bar
-    bars.snd.text:SetAlpha((on or BarAlpha() >= 1) and TextAlpha() or 0)
+    bars.snd.text:SetAlpha((on or BarAlpha("snd") >= 1) and TextAlpha("snd") or 0)
   end
   for _, s in ipairs(mine.samples) do s.ends = nil s:SetShown(false) end
+  for _, s in ipairs(harm.samples) do s.ends = nil s:SetShown(false) end
   for _, box in ipairs(boxes) do
     box.cast:Hide()
     box.fakeCast:SetShown(on)
@@ -2045,6 +2092,7 @@ local function BuildMovers()
       function(x, y) db.cdSpot = { x * db.scale, y * db.scale } end
   end)
   add(mine.frame, "Buffs on you", piece("mine"))
+  add(harm.frame, "Debuffs on you", piece("harm"))
   add(boxes[1], "Target", piece("target"), "right")
   add(boxes[2], "Focus", piece("focus"), true)
   add(tots[1], "Target of target", piece("tot"))
@@ -2103,6 +2151,8 @@ function ns.Place()
   end
   mine.frame:ClearAllPoints()
   mine.frame:SetPoint("BOTTOMLEFT", root, "TOPLEFT", db.pos.mine[1], 5 + db.pos.mine[2])
+  harm.frame:ClearAllPoints()
+  harm.frame:SetPoint("BOTTOMRIGHT", root, "TOPRIGHT", db.pos.harm[1], 5 + db.pos.harm[2])
   if locked then return end                              -- the boxes follow after the fight
   base:SetScale(db.scale)
   base:ClearAllPoints()
@@ -2145,6 +2195,7 @@ function ns.Apply()
   if not locked then
     if not Try("debuff timers", LayoutDebuffs) then ccState = "failed" end
     Try("your buffs", LayoutMine)
+    Try("debuffs on you", LayoutHarm)
     if uses.eclipse then Try("Eclipse", LayoutEclipse) end
     if uses.snd then Try("Slice and Dice", LayoutSnd) end
     Try("enemy buffs", LayoutBuffs)
@@ -2161,6 +2212,7 @@ function ns.ResetPositions()
     if usual[k] == nil then usual[k] = ns.DEFAULTS[k] end
     db[k] = ns.Copy(usual[k])
   end
+  for piece, spot in pairs(ns.DEFAULTS.pos) do db.pos[piece] = db.pos[piece] or ns.Copy(spot) end
   ns.SetCooldownsOwn(false)
   db.cdSpot = nil
   ns.Apply()
@@ -2195,6 +2247,7 @@ local function Build()
   BuildBars()
   BuildCooldowns()
   mine.frame = CreateFrame("Frame", nil, root)
+  harm.frame = CreateFrame("Frame", nil, root)
   BuildBox("target", "Target")
   BuildBox("focus", "Focus")
   BuildTot(boxes[1], "tot")
