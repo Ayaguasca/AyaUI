@@ -4,7 +4,7 @@ Each version needs the same number in four places: `## Version` in `AyaUI.toc`, 
 
 1. Test the change, in the simulator and then in the game.
 2. Change the version in `AyaUI.toc` and `AyaUI.lua`.
-3. Add a section to the top of `CHANGELOG.md`, like `## 1.2.0 - 2027-01-15`. This text becomes the patch notes. Never remove older sections.
+3. Add a section to the top of `CHANGELOG.md`, like `## 1.2.0 - 2027-01-15`. The patch notes show the whole changelog with this section at the top, so never remove older sections.
 4. If a setting was added or changed, update `README.md` and `docs/curseforge-description.md`.
 5. Commit and push. Then tag it with the bare number, without a "v", and push the tag:
 
@@ -13,9 +13,9 @@ Each version needs the same number in four places: `## Version` in `AyaUI.toc`, 
    git push origin 1.2.0
    ```
 
-GitHub then builds the zip, makes a GitHub release and uploads it to CurseForge, both with that version's notes. For a test version, tag `1.2.0-beta1`: CurseForge marks it as a beta. The files still say `1.2.0`.
+GitHub then builds the zip, makes a GitHub release and uploads it to CurseForge, both with the full changelog, newest version first. For a test version, tag `1.2.0-beta1`: CurseForge marks it as a beta. The files still say `1.2.0`.
 
-GitHub keeps every release with its zip and notes, and CurseForge lists every file with its own changelog.
+GitHub keeps every release with its zip and notes, and CurseForge lists every file with the changelog up to that version.
 
 ## Before the first upload
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Checks that the version is the same everywhere, and writes that version's part of the
-# changelog to RELEASE_NOTES.md. Usage: release-notes.sh [tag]
+# Checks that the version is the same everywhere, and writes the changelog, from
+# that version back to the first one, to RELEASE_NOTES.md. Usage: release-notes.sh [tag]
 set -euo pipefail
 
 toc=$(sed -n 's/^## Version:[[:space:]]*//p' AyaUI.toc | tr -d '\r')
@@ -16,6 +16,7 @@ version=${tag%%-*}
 [[ $lua == "$version" ]] || fail "AyaUI.lua says $lua, but this is $version."
 [[ $log == "$version" ]] || fail "The newest version in CHANGELOG.md is $log, but this is $version."
 
-awk -v v="$version" '/^## /{ on = ($2 == v); next } on' CHANGELOG.md | sed -e '/./,$!d' > RELEASE_NOTES.md
-[[ -s RELEASE_NOTES.md ]] || fail "CHANGELOG.md has no notes for $version."
+notes=$(awk -v v="$version" '/^## /{ on = ($2 == v); next } on' CHANGELOG.md)
+[[ $notes == *[![:space:]]* ]] || fail "CHANGELOG.md has no notes for $version."
+awk -v v="$version" '/^## / && $2 == v { on = 1 } on' CHANGELOG.md > RELEASE_NOTES.md
 echo "Version $version is the same everywhere."
