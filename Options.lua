@@ -792,7 +792,7 @@ local function Timers(p)
   Checkbox(p, "Show it from anyone", LEFT, 338,
     function() return ns.db.controlOn end, function(v) ns.db.controlOn = v end)
   Note(p, "Yours come first, " .. ns.class.controlText .. ". Orange edge.", LEFT, 360)
-  Slider(p, "Control icon size", RIGHT, 348, 1, "controlSize")
+  Slider(p, "Control icon size", RIGHT, 352, 1, "controlSize")
   Heading(p, "Arrangement", LEFT, 396)
   Checkbox(p, "Cast bar below the timers and buffs", LEFT, 416,
     function() return ns.db.castBelow end, function(v) ns.db.castBelow = v end)
@@ -807,11 +807,13 @@ local function Timers(p)
   Heading(p, "Enemy buffs", RIGHT, 164)
   Checkbox(p, "Show enemy buffs under the boxes", RIGHT, 186,
     function() return ns.db.buffs end, function(v) ns.db.buffs = v end)
-  Checkbox(p, "Only short ones (2 minutes or less)", RIGHT, 210,
+  Checkbox(p, "Magic ones first, with a purple edge", RIGHT, 208,
+    function() return ns.db.buffMagic end, function(v) ns.db.buffMagic = v end)
+  Checkbox(p, "Only short ones (2 minutes or less)", RIGHT, 230,
     function() return ns.db.buffShort end, function(v) ns.db.buffShort = v end)
-  Note(p, "Keeps shields, heals and defensives, and skips long buffs like Fortitude.", RIGHT, 234)
-  Slider(p, "Size", RIGHT, 268, 1, "buffSize")
-  Slider(p, "Most to show at once", RIGHT, 308, 1, "buffMax")
+  Note(p, "Keeps shields, heals and defensives, and skips long buffs like Fortitude.", RIGHT, 253)
+  Slider(p, "Size", RIGHT, 282, 1, "buffSize")
+  Slider(p, "Most to show at once", RIGHT, 317, 1, "buffMax")
 end
 
 local function Mine(p)

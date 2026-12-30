@@ -2,10 +2,15 @@
 
 Every version of AyaUI, newest first. Versions before 1.3.0 were private test versions and aren't available for download.
 
-## 1.4.0 - 2026-12-28
+## 1.5.0 - 2026-12-30
 
+- Magic buffs on enemies, the ones a dispel, Purge or Spellsteal can take, now come first and have a thick purple edge. You can turn this off on the Timers page.
 - Debuffs on you now show above the right end of your bars, with a red edge and a countdown: Recently Bandaged, raid debuffs, crowd control and the rest. On the Your buffs page you can choose all of them or only the ones from bosses, how many show, or turn them off. You can also drag them to another spot.
 - Fixed: Slice and Dice's text now follows that bar's own opacity.
+
+## 1.4.0 - 2026-12-28
+
+A test version that wasn't released. Its changes are part of 1.5.0.
 
 ## 1.3.0 - 2026-12-28
 

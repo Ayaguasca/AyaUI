@@ -36,7 +36,7 @@ local DEFAULTS = {
   cdOwn = false,                        -- cooldowns in a spot of their own, or beside your bars
   controlOn = true, controlSize = 26,
   debuffsUnder = false,                 -- timers on the right: under the control icons, or control above the box
-  buffs = true, buffShort = true, buffSize = 18, buffMax = 3,
+  buffs = true, buffMagic = true, buffShort = true, buffSize = 18, buffMax = 3,
   buffLine = false,                     -- enemy buffs on a line of their own, or sharing one with your timers
   mineOn = true, mineSize = 20, mineOther = true,
   harmOn = true, harmMax = 4, harmKind = "All",      -- debuffs on you

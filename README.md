@@ -20,7 +20,7 @@ A compact HUD for **World of Warcraft: Forever** that puts what you need in a fi
 - **Your bars.** Health, plus whatever your class uses: mana, energy, rage, combo points, swing timers and more. Health turns yellow, then red, as you drop.
 - **Cooldown icons.** Your abilities, trinkets, potions and any item you add. By default an icon appears when it goes on cooldown and flashes when it's ready again. You choose where each one sits, and you can make icons clickable.
 - **Target and focus boxes.** Name, level, health and cast bar. The cast bar's color tells you whether you can interrupt.
-- **Timers on enemies.** Your own debuffs, the enemy's short buffs (blue edge), and stuns, fears, roots and silences from anyone (orange edge).
+- **Timers on enemies.** Your own debuffs, the enemy's short buffs (blue edge, or purple if they can be dispelled), and stuns, fears, roots and silences from anyone (orange edge).
 - **Who they're targeting.** A slim bar above each box, with a gold edge when it's you.
 - **Buffs on you.** Your procs and defensives, plus heals and shields from other players, in a row above your bars.
 - **Debuffs on you.** Boss debuffs, crowd control and Recently Bandaged, at the right end of that row.
@@ -164,6 +164,7 @@ Clickable icons are always visible. While you have at least one, the game locks 
 | Show it from anyone | Stuns, fears, polymorphs, roots and silences on enemies, whoever cast them. Yours come first. | On |
 | Control icon size | 12 to 60. | 26 |
 | Show enemy buffs under the boxes | The enemy's own buffs, with a blue edge. | On |
+| Magic ones first, with a purple edge | Buffs that a dispel, Purge or Spellsteal can take come first and stand out, whether or not your own class can remove them. | On |
 | Only short ones (2 minutes or less) | Keeps shields, heals and defensives and skips long buffs. | On |
 | Enemy buffs: Size | 10 to 40. | 18 |
 | Most to show at once | 1 to 12. | 3 (rogue: 6) |

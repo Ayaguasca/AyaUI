@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.4.0"
+ns.VERSION = "1.5.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -1540,27 +1540,47 @@ end
 ---------------------------------------------------------------------------
 local SHORT = 120
 local BLUE = { 0.25, 0.55, 0.95 }
+local PURPLE = { 0.82, 0.45, 1.00 }
 local BUFF_SAMPLES = { 17, 11426, 5277 }     -- Power Word: Shield, Ice Barrier, Evasion
+local SAMPLE_MAGIC = { true, true, false }
+local MAGIC = { Magic = true }               -- what a dispel, Purge or Spellsteal can take
 
 local function LayoutBuffs()
   local size = db.buffSize
   -- sharing the line with your timers they start from the right, so yours get the left
   local line = db.buffLine
   local drop = 4 + (line and db.debuffSide == "Below" and db.debuffSize + 4 or 0)
-  local function place(frame, box, offset)
+  local function place(frame, box, offset, up)
     frame:ClearAllPoints()
-    if line then frame:SetPoint("TOPLEFT", RowOwner(box), "BOTTOMLEFT", 1 + offset, -drop)
-    else frame:SetPoint("TOPRIGHT", RowOwner(box), "BOTTOMRIGHT", -1 - offset, -drop) end
+    if line then frame:SetPoint("TOPLEFT", RowOwner(box), "BOTTOMLEFT", 1 + offset, (up or 0) - drop)
+    else frame:SetPoint("TOPRIGHT", RowOwner(box), "BOTTOMRIGHT", -1 - offset, (up or 0) - drop) end
   end
   local flow = AnchorUtil and AnchorUtil.FlowDirection
   local layout = { elementSpacing = 2, elementWidth = size, elementHeight = size }
-  local filters = { maxDuration = db.buffShort and SHORT or nil }
+  -- Magic ones are a group of their own, in front. Each group may fill the whole row, and the window
+  -- they sit in cuts off what's over the limit, so the others only get the room that's left.
+  local longest = db.buffShort and SHORT or nil
+  local magicLayout = ns.Copy(layout)
+  magicLayout.layoutIndex, layout.layoutIndex = 1, 2
+  magicLayout.groupSpacing, layout.groupSpacing = 2, 2
+  local magic = { maxDuration = longest, includeDispelTypes = MAGIC }
+  local filters = { maxDuration = longest, excludeDispelTypes = db.buffMagic and MAGIC or nil }
   for _, box in ipairs(boxes) do
     local c = box.buffs
     if not c and db.buffs then
-      c = CreateFrame("AuraContainer", nil, box, "CustomAuraContainerTemplate")
+      box.buffWindow = CreateFrame("Frame", nil, box)
+      box.buffWindow:SetClipsChildren(true)
+      c = CreateFrame("AuraContainer", nil, box.buffWindow, "CustomAuraContainerTemplate")
       c:SetSize(1, 1)
       c:SetUnit(box.unit)
+      c:AddAuraGroup("magic", "HELPFUL", {
+        maxFrameCount = db.buffMax,
+        candidateFilters = magic,
+        layout = magicLayout,
+        initializeFrame = function(button)
+          Try("buff icon", DressAuraButton, box.buffButtons, button, size, PURPLE[1], PURPLE[2], PURPLE[3], 2)
+        end,
+      })
       c:AddAuraGroup("buffs", "HELPFUL", {
         maxFrameCount = db.buffMax,
         candidateFilters = filters,
@@ -1572,11 +1592,19 @@ local function LayoutBuffs()
       box.buffs = c
     end
     if c then
-      place(c, box, 0)
+      place(box.buffWindow, box, -2, 2)                   -- 2 around the icons, for their edges
+      box.buffWindow:SetSize(db.buffMax * (size + 2) + 2, size + 4)
+      c:ClearAllPoints()
+      if line then c:SetPoint("TOPLEFT", box.buffWindow, "TOPLEFT", 2, -2)
+      else c:SetPoint("TOPRIGHT", box.buffWindow, "TOPRIGHT", -2, -2) end
       if flow then
         c:SetFlowLayoutAnchorPoint(line and "TOPLEFT" or "TOPRIGHT")
         c:SetFlowLayoutGrowthDirection(line and flow.Right or flow.Left, flow.Down)
       end
+      c:SetAuraGroupEnabled("magic", db.buffs and db.buffMagic)
+      c:SetAuraGroupMaxFrameCount("magic", db.buffMax)
+      c:SetAuraGroupCandidateFilters("magic", magic)
+      c:SetAuraGroupLayout("magic", magicLayout)
       c:SetAuraGroupEnabled("buffs", db.buffs)
       c:SetAuraGroupMaxFrameCount("buffs", db.buffMax)
       c:SetAuraGroupCandidateFilters("buffs", filters)
@@ -1587,11 +1615,15 @@ local function LayoutBuffs()
       local s = box.buffSamples[i]
       if not s then
         s = NewIcon(box)
-        s.edge:SetColorTexture(BLUE[1], BLUE[2], BLUE[3], 0.9)
         s.icon:SetTexture(SpellIcon(id))
         s.cd:SetReverse(true)
         box.buffSamples[i] = s
       end
+      local special = db.buffMagic and SAMPLE_MAGIC[i]
+      local color, thick = special and PURPLE or BLUE, special and 2 or 1
+      s.edge:SetColorTexture(color[1], color[2], color[3], 0.9)
+      s.edge:SetPoint("TOPLEFT", -thick, thick)
+      s.edge:SetPoint("BOTTOMRIGHT", thick, -thick)
       s.spell = db.buffs and i <= db.buffMax and id or nil
       s:SetSize(size, size)
       NumberFont(s.cd, size)
