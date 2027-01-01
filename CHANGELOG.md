@@ -5,6 +5,7 @@ Every version of AyaUI, newest first. Versions before 1.3.0 were private test ve
 ## 1.7.0 - 2027-01-01
 
 - The target and focus boxes now show their mana, energy or rage, in a slim bar under the health bar. You can turn it off or change its height on the Bars page. It uses your own colors, and the same numbers as the boxes' health.
+- The Bars and Style pages now show only the heights and colors your spec uses. Tick a bar under "Show and order" to get its height and color.
 - "Cast bar below the timers and buffs" is now only on the Timers page. It was on two pages.
 
 ## 1.6.0 - 2027-01-01

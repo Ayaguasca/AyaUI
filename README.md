@@ -93,10 +93,10 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 |---|---|---|
 | Show and order | Which of your bars show, and from top to bottom in what order. | Depends on the spec |
 | Your bars: Width | How wide your bars are, 100 to 400. | 180 |
-| Your bars: heights | One slider for each bar your class has. | Health 20 (rogue: 14) |
+| Your bars: heights | One slider for each bar you've ticked under Show and order. | Health 20 (rogue: 14) |
 | Space between bars | 0 to 12. | 3 |
 | Target and focus boxes: Width | 80 to 300. | 150 |
-| Health height, Mana, energy or rage height, Cast bar height | Sizes inside the target and focus boxes. | 14, 10 and 10 |
+| Health height, Their mana, energy or rage height, Cast bar height | Sizes inside the target and focus boxes. | 14, 10 and 10 |
 | Space from your bars | How far the boxes and the cooldown icons sit from your bars, 0 to 80. | 10 |
 | Class colors on players | Players get their class color. Off, friends are green and enemies red. | On |
 | Their targets too | The slim bars that show who your target and focus are targeting. Gold edge: it's you. | On |
@@ -127,7 +127,7 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 | Text size | 8 to 20. | 11 |
 | Numbers on your bars | Number and percent, Number, Percent, Number / total, or Number / total and percent. Energy and rage never show a percent. | Number and percent |
 | Numbers on target and focus | The same choices for the boxes. | Number and percent |
-| Colors | Click a color to change it: health, your class's own bars, and casts you can and can't interrupt. | |
+| Colors | Click a color to change it: health, the bars you show, and casts you can and can't interrupt. Mana, energy and rage are there for every class, because they also color your target and focus. | |
 
 Textures and fonts that your other addons share show up in the lists too.
 
