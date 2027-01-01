@@ -32,7 +32,7 @@ AyaUI doesn't move or hide Blizzard's frames, and it doesn't replace your raid f
 
 AyaUI picks your spec from your talents. Every spec starts with its own list of cooldowns, debuffs and buffs, and you can change all of them.
 
-- **Druid:** Resto, Boomkin (with Eclipse charges), Feral (energy or rage, and combo points)
+- **Druid:** Resto, Boomkin (with Eclipse charges), Feral (energy or rage, and combo points, which the other two can turn on for Cat and Bear Form)
 - **Hunter:** Beast Mastery, Marksmanship, Survival
 - **Mage:** Arcane, Fire, Frost
 - **Paladin:** Holy, Protection, Retribution

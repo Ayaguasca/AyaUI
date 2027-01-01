@@ -612,8 +612,9 @@ local function ComboPoints()
   return UnitPower("player", COMBO)
 end
 
-local function ShowCombo(points)
+local function ShowCombo(points, hide)
   for _, seg in ipairs(bars.combo) do
+    seg:SetAlpha(hide and 0 or 1)
     seg:SetValue(points)
     seg.full:SetValue(points)
   end
@@ -626,9 +627,13 @@ local function UpdateEnergy()
   ShowNumber(bars.energy.text, db.barText, cur, UnitPowerMax("player", ENERGY))
 end
 
+-- A druid who isn't Feral sees these bars only in the form that uses them.
+local function FormOnly() return ns.class.formBars ~= nil and ns.class.formBars[ns.spec] == true end
+
 -- Rage, or energy while you're a cat. Empty in a form that uses neither.
 local function UpdatePower()
   local bar, kind = bars.power, UnitPowerType("player")
+  bar:SetAlpha(FormOnly() and kind ~= RAGE and kind ~= ENERGY and 0 or 1)
   if kind ~= RAGE and kind ~= ENERGY then
     bar:SetMinMaxValues(0, 1)
     bar:SetValue(0)
@@ -637,7 +642,7 @@ local function UpdatePower()
   end
   if bar.kind ~= kind then
     bar.kind = kind
-    StyleBar(bar, kind == ENERGY and db.colors.energy or db.colors.rage, db.powerH, BarAlpha())
+    StyleBar(bar, kind == ENERGY and db.colors.energy or db.colors.rage, db.powerH, BarAlpha("power"))
   end
   local cur = UnitPower("player", kind)
   bar:SetMinMaxValues(0, UnitPowerMax("player", kind))
@@ -1935,6 +1940,7 @@ local function Preview(now)
   if bars.eclipseOn then bars.eclipse:SetValue(math.floor(t) % (MAX_ECLIPSE + 1)) end
   if uses.combo then ShowCombo(math.floor(t) % 6) end
   if uses.power then
+    bars.power:SetAlpha(1)
     local power = math.floor((t * 12) % 101)
     bars.power:SetMinMaxValues(0, 100)
     bars.power:SetValue(power)
@@ -2302,7 +2308,7 @@ local function Tick()
     Try("mana", UpdateMana)
     Try("mana cost", UpdateCost)
   end
-  if uses.combo then Try("combo points", function() ShowCombo(ComboPoints()) end) end
+  if uses.combo then Try("combo points", function() ShowCombo(ComboPoints(), FormOnly() and UnitPowerType("player") ~= ENERGY) end) end
   if uses.energy then Try("energy", UpdateEnergy) end
   if uses.power then Try("rage", UpdatePower) end
   if uses.swing then Try("swing timer", UpdateSwing, now) end

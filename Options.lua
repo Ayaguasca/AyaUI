@@ -557,24 +557,6 @@ local fades = setmetatable({}, {
   end,
 })
 
--- Your spec has this bar, and it's ticked.
-local function Uses(id)
-  local e = ns.Find(ns.db.bars, id)
-  return e ~= nil and e.on and true or false
-end
-
--- A part of a page that can be hidden or moved as a whole.
-local function Part(page)
-  local f = CreateFrame("Frame", nil, page)
-  f:SetSize(1, 1)
-  function f:Put(y)
-    self:ClearAllPoints()
-    self:SetPoint("TOPLEFT", page, "TOPLEFT", 0, -y)
-  end
-  f:Put(0)
-  return f
-end
-
 local function FadePicker(p, x, y)
   local row = CreateFrame("Frame", nil, p)
   row:SetSize(COL - 62, 22)
@@ -587,7 +569,7 @@ local function FadePicker(p, x, y)
   local function step(d)
     local at, list = 0, {}                              -- 0 is all of them
     for _, bar in ipairs(ns.BARS) do
-      if Uses(bar.id) then
+      if not bar.only or bar.only == ns.spec then
         list[#list + 1] = bar.id
         if bar.id == fading then at = #list end
       end
@@ -606,7 +588,8 @@ local function FadePicker(p, x, y)
   end)
   undo:SetPoint("LEFT", row, "RIGHT", 6, 0)
   refreshers[#refreshers + 1] = function()
-    if fading and not Uses(fading) then fading = nil end       -- another spec's bar, or unticked
+    local bar = fading and ns.Find(ns.BARS, fading)
+    if bar and bar.only and bar.only ~= ns.spec then fading = nil end       -- another spec's bar
     value:SetText(fading and ns.Find(ns.BARS, fading).name or "All bars")
     undo:SetShown(fading ~= nil and ns.db.barOwn[fading] ~= nil)
   end
@@ -634,39 +617,24 @@ local function Bars(p)
   Heading(p, "Your bars", RIGHT, 12)
   Slider(p, "Width", RIGHT, 34, 5, "width")
   Slider(p, "Health height", RIGHT, 68, 1, "healthH")
-  -- a height for each bar you show, and the rest moves up
-  local heights = {}
+  local y = 102
   for _, bar in ipairs(ns.BARS) do
     local height = HEIGHTS[bar.id]
     if height then
-      local part = Part(p)
-      Slider(part, height[1] or bar.name .. " height", RIGHT, 0, 1, height[2])
-      heights[#heights + 1] = { id = bar.id, part = part }
+      Slider(p, height[1] or bar.name .. " height", RIGHT, y, 1, height[2])
+      y = y + 34
     end
   end
-  local space, fade = Part(p), Part(p)
-  Slider(space, "Space between bars", RIGHT, 0, 1, "gap")
-  Heading(fade, "Opacity of your bars", RIGHT, 0)
-  FadePicker(fade, RIGHT, 21)
-  Slider(fade, "Bars", RIGHT, 48, 0.05, "barAlpha", fades)
-  Slider(fade, "Text", RIGHT, 82, 0.05, "textAlpha", fades)
-  Slider(fade, "Total (all bars and text)", RIGHT, 116, 0.05, "totalAlpha")
-  Checkbox(fade, "Health turns solid when you're low", RIGHT, 147,
+  Slider(p, "Space between bars", RIGHT, y, 1, "gap")
+  y = math.max(y + 42, 234)
+  Heading(p, "Opacity of your bars", RIGHT, y)
+  FadePicker(p, RIGHT, y + 21)
+  Slider(p, "Bars", RIGHT, y + 48, 0.05, "barAlpha", fades)
+  Slider(p, "Text", RIGHT, y + 82, 0.05, "textAlpha", fades)
+  Slider(p, "Total (all bars and text)", RIGHT, y + 116, 0.05, "totalAlpha")
+  Checkbox(p, "Health turns solid when you're low", RIGHT, y + 147,
     function() return ns.db.healthSolid end, function(v) ns.db.healthSolid = v end)
-  Slider(fade, "Fully solid at this health", RIGHT, 168, 0.05, "healthSolidAt")
-  refreshers[#refreshers + 1] = function()
-    local y = 102
-    for _, h in ipairs(heights) do
-      local shown = Uses(h.id)
-      h.part:SetShown(shown)
-      if shown then
-        h.part:Put(y)
-        y = y + 34
-      end
-    end
-    space:Put(y)
-    fade:Put(y + 42)
-  end
+  Slider(p, "Fully solid at this health", RIGHT, y + 168, 0.05, "healthSolidAt")
   Heading(p, "Your bars' behavior", LEFT, 436)
   Checkbox(p, "Health turns yellow, then red, when low", LEFT, 455,
     function() return ns.db.healthWarn end, function(v) ns.db.healthWarn = v end)
@@ -675,9 +643,6 @@ local function Bars(p)
       function() return ns.db.manaCost end, function(v) ns.db.manaCost = v end)
   end
 end
-
--- Which of your bars a color is for
-local COLOR_OF = { cost = "mana", full = "combo", swing = "swing", offhand = "swing", ranged = "swing" }
 
 local function Style(p)
   Heading(p, "Quick styles", LEFT, 12)
@@ -701,36 +666,14 @@ local function Style(p)
   Picker(p, "Numbers on target and focus", LEFT, 370, "boxText", function() return ns.NUMBERS end)
   Heading(p, "Colors", RIGHT, 12)
   -- Mana, energy and rage are for every class: your target can have any of them.
-  local list, always = {}, { health = true, cast = true, noKick = true }
-  local theirs = { mana = true, energy = true, rage = true }
-  local function add(name, key)
-    local part = Part(p)
-    Swatch(part, name, RIGHT, 0, key)
-    list[#list + 1] = { key = key, part = part }
+  local list = { { "Health", "health" }, { "Mana", "mana" }, { "Energy", "energy" }, { "Rage", "rage" } }
+  for _, c in ipairs(ns.class.COLORS) do
+    if c[2] ~= "mana" and c[2] ~= "energy" and c[2] ~= "rage" then list[#list + 1] = c end
   end
-  add("Health", "health")
-  add("Mana", "mana")
-  add("Energy", "energy")
-  add("Rage", "rage")
-  for _, c in ipairs(ns.class.COLORS) do if not theirs[c[2]] then add(c[1], c[2]) end end
-  add("Cast: can interrupt", "cast")
-  add("Cast: can't interrupt", "noKick")
-  local why = Part(p)
-  Note(why, "Mana, energy and rage are also for your target and focus.", RIGHT, 0)
-  refreshers[#refreshers + 1] = function()
-    local y = 38
-    for _, c in ipairs(list) do
-      local own = Uses(COLOR_OF[c.key] or c.key) or (c.key == "energy" or c.key == "rage") and Uses("power")
-      local shown = always[c.key] or own or theirs[c.key] and ns.db.boxPower or false
-      c.part:SetShown(shown)
-      if shown then
-        c.part:Put(y)
-        y = y + 26
-      end
-    end
-    why:SetShown(ns.db.boxPower)
-    why:Put(y + 8)
-  end
+  list[#list + 1] = { "Cast: can interrupt", "cast" }
+  list[#list + 1] = { "Cast: can't interrupt", "noKick" }
+  for i, c in ipairs(list) do Swatch(p, c[1], RIGHT, 12 + i * 26, c[2]) end
+  Note(p, "Mana, energy and rage are also for your target and focus.", RIGHT, 46 + #list * 26)
 end
 
 local function Cooldowns(p)

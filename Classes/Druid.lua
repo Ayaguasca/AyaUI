@@ -101,9 +101,11 @@ ns.CLASSES.DRUID = {
     { id = "eclipse", boomkin = 1, name = "Eclipse charges (Boomkin)" },
     { id = "health", resto = 1, boomkin = 2, feral = 1, name = "Health" },
     { id = "mana", resto = 2, boomkin = 3, feral = 4, name = "Mana" },
-    { id = "power", feral = 2, only = "feral", name = "Energy or rage" },
-    { id = "combo", feral = 3, only = "feral", name = "Combo points" },
+    { id = "power", feral = 2, name = "Energy or rage" },
+    { id = "combo", feral = 3, name = "Combo points" },
   },
+  -- Here the energy or rage bar and combo points only show while you're a cat or a bear.
+  formBars = { resto = true, boomkin = true },
   COLORS = { { "Mana", "mana" }, { "Mana cost", "cost" }, { "Eclipse", "eclipse" },
     { "Energy", "energy" }, { "Rage", "rage" }, { "Combo points", "combo" }, { "Full combo", "full" } },
 

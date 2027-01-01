@@ -44,7 +44,7 @@ AyaUI picks your spec from your talents and switches when you respec. Every spec
 
 | Class | Specs | Bars you can show |
 |---|---|---|
-| Druid | Resto, Boomkin, Feral | Health and mana. Boomkin: Eclipse charges. Feral: energy or rage, and combo points |
+| Druid | Resto, Boomkin, Feral | Health and mana. Boomkin: Eclipse charges. Feral: energy or rage, and combo points. Resto and Boomkin can turn those on too, and then see them only as a cat or a bear |
 | Hunter | Beast Mastery, Marksmanship, Survival | Health, mana, swing timers |
 | Mage | Arcane, Fire, Frost | Health, mana |
 | Paladin | Holy, Protection, Retribution | Health, mana, swing timers |
@@ -93,7 +93,7 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 |---|---|---|
 | Show and order | Which of your bars show, and from top to bottom in what order. | Depends on the spec |
 | Your bars: Width | How wide your bars are, 100 to 400. | 180 |
-| Your bars: heights | One slider for each bar you've ticked under Show and order. | Health 20 (rogue: 14) |
+| Your bars: heights | One slider for each bar your class has. | Health 20 (rogue: 14) |
 | Space between bars | 0 to 12. | 3 |
 | Target and focus boxes: Width | 80 to 300. | 150 |
 | Health height, Their mana, energy or rage height, Cast bar height | Sizes inside the target and focus boxes. | 14, 10 and 10 |
@@ -127,7 +127,7 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 | Text size | 8 to 20. | 11 |
 | Numbers on your bars | Number and percent, Number, Percent, Number / total, or Number / total and percent. Energy and rage never show a percent. | Number and percent |
 | Numbers on target and focus | The same choices for the boxes. | Number and percent |
-| Colors | Click a color to change it: health, the bars you show, and casts you can and can't interrupt. Mana, energy and rage are there for every class, because they also color your target and focus. | |
+| Colors | Click a color to change it: health, your class's own bars, and casts you can and can't interrupt. Mana, energy and rage are there for every class, because they also color your target and focus. | |
 
 Textures and fonts that your other addons share show up in the lists too.
 
