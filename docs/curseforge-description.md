@@ -2,6 +2,10 @@
 
 **To start, type `/aya` and press Turn on.** AyaUI stays off on every character until you do.
 
+## Bugs and ideas
+
+Found a bug or have an idea? Write to **ayaui.support@gmail.com**, or open an issue on [GitHub](https://github.com/Ayaguasca/AyaUI/issues). For a bug, please include your class, your spec, what `/aya check` prints, and a screenshot if something looks wrong.
+
 ## What you get
 
 - **Your bars:** health, plus what your class uses, like mana, energy, rage, combo points or swing timers. Health turns yellow, then red, as you drop.
@@ -102,10 +106,6 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 - **Threat on raid bosses is unconfirmed.** If the game hides a boss's threat, its bar is gray, or never turns yellow.
 - **During a fight** the game locks the target and focus boxes. Changes to those, the timers and the buff row follow when it's over.
 - AyaUI's own text is in English only.
-
-## Bugs and ideas
-
-Found a bug or have an idea? Write to **ayaui.support@gmail.com**, or open an issue on [GitHub](https://github.com/Ayaguasca/AyaUI/issues). For a bug, please include your class, your spec, what `/aya check` prints, and a screenshot if something looks wrong.
 
 ## Credits
 
