@@ -4,7 +4,9 @@
 
 ## Bugs and ideas
 
-Found a bug or have an idea? Write to **ayaui.support@gmail.com**, or open an issue on [GitHub](https://github.com/Ayaguasca/AyaUI/issues). For a bug, please include your class, your spec, what `/aya check` prints, and a screenshot if something looks wrong.
+Found a bug or have an idea? Write to **ayaui.support@gmail.com**, leave a comment here, or open an issue on GitHub: https://github.com/Ayaguasca/AyaUI/issues
+
+For a bug, please include your class, your spec, what `/aya check` prints, and a screenshot if something looks wrong.
 
 ## What you get
 
