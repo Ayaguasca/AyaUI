@@ -19,7 +19,7 @@ A compact HUD for **World of Warcraft: Forever** that puts what you need in a fi
 
 - **Your bars.** Health, plus whatever your class uses: mana, energy, rage, combo points, swing timers and more. Health turns yellow, then red, as you drop.
 - **Cooldown icons.** Your abilities, trinkets, potions and any item you add. By default an icon appears when it goes on cooldown and flashes when it's ready again. You choose where each one sits, and you can make icons clickable.
-- **Target and focus boxes.** Name, level, health and cast bar. The cast bar's color tells you whether you can interrupt.
+- **Target and focus boxes.** Name, level, health, mana, energy or rage, and a cast bar. The cast bar's color tells you whether you can interrupt.
 - **Timers on enemies.** Your own debuffs, the enemy's short buffs (blue edge, or purple if they can be dispelled), and stuns, fears, roots and silences from anyone (orange edge).
 - **Who they're targeting.** A slim bar above each box, with a gold edge when it's you.
 - **Buffs on you.** Your procs and defensives, plus heals and shields from other players, in a row above your bars.
@@ -96,11 +96,11 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 | Your bars: heights | One slider for each bar your class has. | Health 20 (rogue: 14) |
 | Space between bars | 0 to 12. | 3 |
 | Target and focus boxes: Width | 80 to 300. | 150 |
-| Health height, Cast bar height | Sizes inside the target and focus boxes. | 14 and 10 |
+| Health height, Mana, energy or rage height, Cast bar height | Sizes inside the target and focus boxes. | 14, 10 and 10 |
 | Space from your bars | How far the boxes and the cooldown icons sit from your bars, 0 to 80. | 10 |
 | Class colors on players | Players get their class color. Off, friends are green and enemies red. | On |
 | Their targets too | The slim bars that show who your target and focus are targeting. Gold edge: it's you. | On |
-| Cast bar below the timers and buffs | Off, the cast bar sits right under the health bar. | On |
+| Their mana, energy or rage | A slim bar under their health. Many mobs have none of these: then the bar is hidden and its space stays empty. | On |
 | Names above the health bar | The level and name get a line of their own, so long names fit. Off, they share the health bar with the numbers. | On |
 | Health turns yellow, then red, when low | Colors your own health bar as you drop. | On |
 | Show a spell's mana cost while casting | Marks the part of your mana bar the current cast will use. Only for classes with a mana bar. | On |
@@ -170,7 +170,7 @@ Clickable icons are always visible. While you have at least one, the game locks 
 | Only short ones (2 minutes or less) | Keeps shields, heals and defensives and skips long buffs. | On |
 | Enemy buffs: Size | 10 to 40. | 18 |
 | Most to show at once | 1 to 12. | 3 (rogue: 6) |
-| Cast bar below the timers and buffs | The same setting as on the Bars page. | On |
+| Cast bar below the timers and buffs | Off, the cast bar sits right under their health, mana, energy or rage. | On |
 | Enemy buffs on a line of their own | Off, they share a line with your timers. | Off (rogue: on) |
 | Timers on the right go under the control | When your timers are on the right side, they line up under the crowd control icons. | Off (rogue: on) |
 

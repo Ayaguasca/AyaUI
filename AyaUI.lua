@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.6.0"
+ns.VERSION = "1.7.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -547,8 +547,8 @@ local function HealthPercent(unit)
   if UnitHealthPercent and Hundred() then return UnitHealthPercent(unit, true, hundred) end
 end
 
-local function ManaPercent()
-  if UnitPowerPercent and Hundred() then return UnitPowerPercent("player", MANA, false, hundred) end
+local function ManaPercent(unit)
+  if UnitPowerPercent and Hundred() then return UnitPowerPercent(unit, MANA, false, hundred) end
 end
 
 -- A bar's number, the way you picked. Energy and rage come without a percentage: out of 100 it
@@ -580,7 +580,7 @@ local function UpdateMana()
   local cur = UnitPower("player", MANA)
   bars.mana:SetMinMaxValues(0, UnitPowerMax("player", MANA))
   bars.mana:SetValue(cur)
-  ShowNumber(bars.mana.text, db.barText, cur, UnitPowerMax("player", MANA), ManaPercent())
+  ShowNumber(bars.mana.text, db.barText, cur, UnitPowerMax("player", MANA), ManaPercent("player"))
 end
 
 -- The mana a spell costs you right now, or nil if it's free. May be a hidden value.
@@ -964,6 +964,8 @@ local function BuildBox(unit, label)
   box.name = NewText(box.health, "LEFT")
   box.name:SetJustifyH("LEFT")
   box.name:SetWordWrap(false)
+  box.power = NewBar(box)
+  box.power.text = NewText(box.power, "RIGHT", -4)
   -- the second one is only used by the test and move previews
   for _, key in ipairs({ "cast", "fakeCast" }) do
     local cast = NewBar(box)
@@ -1000,10 +1002,14 @@ end
 local function BoxFont() return math.max(8, db.textSize - 1) end
 local function NameHeight() return db.nameAbove and BoxFont() + 4 or 0 end
 
-local function BoxHeight() return NameHeight() + db.boxH + CastDrop() + db.castH end
+-- Their mana, energy or rage, right under their health.
+local function PowerHeight() return db.boxPower and db.boxPowerH + 2 or 0 end
+
+local function BoxHeight() return NameHeight() + db.boxH + PowerHeight() + CastDrop() + db.castH end
 
 -- What the row hangs from
-local function RowOwner(box) return db.castBelow and box.health or box end
+local function LastBar(box) return db.boxPower and box.power or box.health end
+local function RowOwner(box) return db.castBelow and LastBar(box) or box end
 
 local function DebuffAnchor(frame, box, offset)
   local side = db.debuffSide
@@ -1019,7 +1025,7 @@ end
 local boxSize                           -- what the boxes were last laid out with
 local function LayoutBoxes()
   if not Locked() then
-    boxSize = { width = db.boxWidth, name = NameHeight(), health = db.boxH, cast = db.castH, drop = CastDrop() }
+    boxSize = { width = db.boxWidth, name = NameHeight(), health = db.boxH, power = PowerHeight(), cast = db.castH, drop = CastDrop() }
     for _, box in ipairs(boxes) do box:SetSize(db.boxWidth, BoxHeight()) end
   end
   if not boxSize then return end                         -- logged in during a fight
@@ -1045,9 +1051,15 @@ local function LayoutBoxes()
       box.killSpot:SetPoint("BOTTOMRIGHT", box, "TOPRIGHT", 0, db.debuffSide == "Above" and db.debuffSize + 8 or 4)
     end
     box.health.back:SetColorTexture(0.07, 0.07, 0.08, 0.9)       -- goes with any class color
+    box.power:ClearAllPoints()
+    box.power:SetPoint("TOPLEFT", box.health, "BOTTOMLEFT", 0, -2)
+    box.power:SetSize(width, math.max(1, boxSize.power - 2))
+    box.power:SetShown(boxSize.power > 0)
+    box.power.shows = nil                               -- its color follows with the next update
+    SetFont(box.power.text, math.max(8, math.min(db.textSize - 2, boxSize.power - 2)))
     for _, cast in ipairs({ box.cast, box.fakeCast }) do
       cast:ClearAllPoints()
-      cast:SetPoint("TOPLEFT", box.health, "BOTTOMLEFT", 0, -drop)
+      cast:SetPoint("TOPLEFT", box.health, "BOTTOMLEFT", 0, -boxSize.power - drop)
       cast:SetSize(width, castH)
       StyleBar(cast, db.colors.cast, castH)
       SetFont(cast.text, math.max(8, math.min(db.textSize - 2, castH)))
@@ -1168,6 +1180,29 @@ local function UpdateCast(box, restart)
   cast:Show()
 end
 
+-- Many mobs have no mana, energy or rage. Then the bar is gone, but its space stays, so nothing jumps.
+local function ColorPower(bar, kind)
+  if bar.shows == kind then return end
+  bar.shows = kind
+  local color = kind == MANA and db.colors.mana or kind == ENERGY and db.colors.energy or kind == RAGE and db.colors.rage
+  StyleBar(bar, color or { 0.75, 0.45, 0.20 }, boxSize.power - 2)       -- a pet's focus and the like
+  bar.back:SetColorTexture(0.07, 0.07, 0.08, 0.9)
+end
+
+local function UpdateBoxPower(box)
+  local bar, unit = box.power, box.unit
+  if not boxSize or not bar:IsShown() then return end      -- not laid out yet: logged in during a fight
+  local kind = UnitPowerType(unit)
+  local max = kind and UnitPowerMax(unit, kind)
+  if not Has(max) or not Secret(max) and max <= 0 then bar:SetAlpha(0) return end
+  bar:SetAlpha(1)
+  ColorPower(bar, kind)
+  local cur = UnitPower(unit, kind)
+  bar:SetMinMaxValues(0, max)
+  bar:SetValue(cur)
+  ShowNumber(bar.text, db.boxText, cur, max, kind == MANA and ManaPercent(unit) or nil)
+end
+
 local function UpdateBox(box, newUnit)
   local unit = box.unit
   if not UnitExists(unit) then
@@ -1188,6 +1223,7 @@ local function UpdateBox(box, newUnit)
   box.name:SetText((UnitName(unit)))
   local c = ThreatColor(unit) or BoxColor(unit)
   box.health:SetStatusBarColor(c[1], c[2], c[3])
+  UpdateBoxPower(box)
   UpdateCast(box, newUnit)
 end
 
@@ -1937,6 +1973,12 @@ local function Preview(now)
     local look = db.classColors and ClassColor(friend and "WARRIOR" or canKick and "MAGE" or "PRIEST") or friend and FRIEND or ENEMY
     if mob then look = THREAT[STEPS[math.floor(t / 2) % #STEPS + 1]] end
     box.health:SetStatusBarColor(look[1], look[2], look[3])
+    local caster = canKick and not friend
+    box.power:SetAlpha(1)
+    ColorPower(box.power, caster and MANA or RAGE)
+    box.power:SetMinMaxValues(0, 100)
+    box.power:SetValue(caster and 70 or 45)
+    if caster then ShowNumber(box.power.text, db.boxText, 2310, 3300, 70) else ShowNumber(box.power.text, db.boxText, 45, 100) end
     local c = canKick and db.colors.cast or db.colors.noKick
     box.fakeCast:SetStatusBarColor(c[1], c[2], c[3])
     box.fakeCast.text:SetText(canKick and "Heal (can interrupt)" or "Bomb (can't interrupt)")

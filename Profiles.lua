@@ -19,6 +19,7 @@ local DEFAULTS = {
   threat = true,                        -- mobs and bosses: health colored by threat, in a group
   barText = "Number and percent", boxText = "Number and percent",
   nameAbove = true,                     -- level and name on a line above the health bar, or inside it
+  boxPower = true, boxPowerH = 10,      -- their mana, energy or rage, under their health
   castBelow = true,                     -- health, then timers and buffs, then the cast bar
   texture = "Flat", border = "Thin", font = "Game font", textSize = 11,
   colors = {
@@ -48,7 +49,7 @@ ns.DEFAULTS = DEFAULTS
 local LIMITS = {
   scale = { 0.5, 2 }, width = { 100, 400 }, healthH = { 6, 40 }, gap = { 0, 12 },
   manaH = { 6, 40 }, eclipseH = { 4, 30 }, comboH = { 4, 30 }, energyH = { 6, 40 }, powerH = { 6, 40 }, swingH = { 1, 20 }, sndH = { 6, 30 },
-  boxWidth = { 80, 300 }, boxH = { 8, 40 }, castH = { 6, 30 }, boxGap = { 0, 80 }, textSize = { 8, 20 },
+  boxWidth = { 80, 300 }, boxH = { 8, 40 }, boxPowerH = { 6, 30 }, castH = { 6, 30 }, boxGap = { 0, 80 }, textSize = { 8, 20 },
   cdSize = { 12, 60 }, debuffSize = { 12, 60 }, controlSize = { 12, 60 }, mineSize = { 12, 60 }, buffSize = { 10, 40 },
   buffMax = { 1, 12 }, harmMax = { 1, 8 }, barAlpha = { 0, 1 }, textAlpha = { 0, 1 }, totalAlpha = { 0.1, 1 }, healthSolidAt = { 0.1, 0.8 },
 }

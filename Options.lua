@@ -602,15 +602,16 @@ local function Bars(p)
   end)
   Heading(p, "Target and focus boxes", LEFT, 162)
   Slider(p, "Width", LEFT, 182, 5, "boxWidth")
-  Slider(p, "Health height", LEFT, 218, 1, "boxH")
-  Slider(p, "Cast bar height", LEFT, 254, 1, "castH")
-  Slider(p, "Space from your bars", LEFT, 290, 1, "boxGap")
+  Slider(p, "Health height", LEFT, 212, 1, "boxH")
+  Slider(p, "Mana, energy or rage height", LEFT, 242, 1, "boxPowerH")
+  Slider(p, "Cast bar height", LEFT, 272, 1, "castH")
+  Slider(p, "Space from your bars", LEFT, 302, 1, "boxGap")
   Checkbox(p, "Class colors on players", LEFT, 330,
     function() return ns.db.classColors end, function(v) ns.db.classColors = v end)
   Checkbox(p, "Their targets too (gold edge: it's you)", LEFT, 356,
     function() return ns.db.totOn end, function(v) ns.db.totOn = v end)
-  Checkbox(p, "Cast bar below the timers and buffs", LEFT, 382,
-    function() return ns.db.castBelow end, function(v) ns.db.castBelow = v end)
+  Checkbox(p, "Their mana, energy or rage", LEFT, 382,
+    function() return ns.db.boxPower end, function(v) ns.db.boxPower = v end)
   Checkbox(p, "Names above the health bar", LEFT, 408,
     function() return ns.db.nameAbove end, function(v) ns.db.nameAbove = v end)
   Heading(p, "Your bars", RIGHT, 12)
