@@ -50,6 +50,29 @@ local function Note(page, text, x, y, w)
   return t
 end
 
+-- An address to copy: addons can't open a browser. Typing in it changes nothing.
+local function Address(page, label, address, x, y)
+  Text(page, 12, label):SetPoint("TOPLEFT", x, -(y + 5))
+  local edit = CreateFrame("EditBox", nil, page)
+  edit:SetSize(COL - 48, 22)
+  edit:SetPoint("TOPLEFT", x + 48, -y)
+  edit:SetFont(FONT, 11, "")
+  edit:SetTextInsets(4, 4, 0, 0)
+  edit:SetAutoFocus(false)
+  Fill(edit, "BACKGROUND", 0.16, 0.15, 0.22)
+  edit:SetText(address)
+  edit:SetCursorPosition(0)
+  edit:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+  edit:SetScript("OnEditFocusLost", function(self) self:HighlightText(0, 0) end)
+  edit:SetScript("OnTextChanged", function(self, typed)
+    if not typed then return end
+    self:SetText(address)
+    self:HighlightText()
+  end)
+  edit:SetScript("OnEscapePressed", edit.ClearFocus)
+  edit:SetScript("OnEnterPressed", edit.ClearFocus)
+end
+
 local function Checkbox(page, label, x, y, get, set)
   local b = CreateFrame("Button", nil, page)
   b:SetSize(COL, 20)
@@ -458,7 +481,7 @@ end
 local function General(p)
   Checkbox(p, "Always show the HUD", LEFT, 16,
     function() return ns.db.alwaysShow end, function(v) ns.db.alwaysShow = v end)
-  Note(p, "When off, it shows in combat, in stealth, and when you have an enemy targeted or focused.", LEFT, 38)
+  Note(p, "When off, it shows in combat, in stealth, and with an enemy targeted or focused.", LEFT, 38)
   Checkbox(p, "Also show it for friendly targets", LEFT, 72,
     function() return ns.db.showFriend end, function(v) ns.db.showFriend = v end)
   Slider(p, "Overall size", LEFT, 100, 0.05, "scale")
@@ -468,6 +491,12 @@ local function General(p)
   Note(p, "Test plays a made-up fight so you can see every piece.\n\n"
     .. "Unlock lets you drag any piece on your screen with the left mouse button, out of combat. It stays unlocked until you lock it. Your bars carry the pieces beside them along.\n\nNo target? Turn on Test to place the empty boxes.\n\n"
     .. "Both buttons are at the bottom of this window. Test stops when a fight starts.", RIGHT, 38)
+  Heading(p, "About", RIGHT, 232)
+  Text(p, 12, "AyaUI version " .. ns.VERSION):SetPoint("TOPLEFT", RIGHT, -254)
+  Note(p, "Found a bug or have an idea? Click an address, then press Ctrl+C to copy it.", RIGHT, 276)
+  Address(p, "Email", "ayaui.support@gmail.com", RIGHT, 308)
+  Address(p, "GitHub", "github.com/Ayaguasca/AyaUI/issues", RIGHT, 338)
+  Note(p, "For a bug, please add your class, your spec and what /aya check prints.", RIGHT, 370)
   Heading(p, "Start over", LEFT, 176)
   -- asks for a second click
   local function careful(label, x, y, act)
@@ -718,7 +747,7 @@ local function Cooldowns(p)
   Heading(p, "Abilities and items", LEFT, 12)
   OrderList(p, LEFT, 32, 10, function() return ns.db.cooldowns end, describe, drop,
     { label = "Click", key = "click", w = 38 })
-  Note(p, "Gray: not learned, none in your bags, or no use effect.", LEFT, 292)
+  Note(p, "Gray: not learned, not in bags, or no use.", LEFT, 292)
   Heading(p, "Add an ability or item", LEFT, 312)
   local edit = CreateFrame("EditBox", nil, p)
   edit:SetSize(180, 24)
@@ -727,7 +756,7 @@ local function Cooldowns(p)
   edit:SetTextInsets(6, 6, 0, 0)
   edit:SetAutoFocus(false)
   Fill(edit, "BACKGROUND", 0.16, 0.15, 0.22)
-  local result = Note(p, "Type its exact name, or drop an item on the box.", LEFT, 360)
+  local result = Note(p, "Type its exact name, or drop an item in.", LEFT, 360)
   local function addItem(item)
     local id, found = "item:" .. item, nil
     for _, e in ipairs(ns.db.cooldowns) do if e.id == id then found = e end end
@@ -849,8 +878,8 @@ local function Profiles(p)
   for _, spec in ipairs(ns.class.specs) do choices[#choices + 1] = ns.class.SPEC_NAMES[spec] end
   Heading(p, "Spec", LEFT, 12)
   Picker(p, "Settings for", LEFT, 34, "spec", function() return choices end, function() return ns.char end)
-  Note(p, ns.class.detectNote .. " Choose one yourself to set it up without respeccing.", LEFT, 80)
-  Note(p, "Each spec has its own bars, cooldowns, debuffs and buffs.", LEFT, 122)
+  Note(p, ns.class.detectNote .. " Choose one yourself to set it up without respeccing.\n\n"
+    .. "Each spec has its own bars, cooldowns, debuffs and buffs.", LEFT, 80)
 
   Heading(p, "Layout", RIGHT, 12)
   for i, use in ipairs(USES) do

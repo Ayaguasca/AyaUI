@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.5.0"
+ns.VERSION = "1.6.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"

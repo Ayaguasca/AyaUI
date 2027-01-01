@@ -44,6 +44,7 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 - **Overall size** and the **minimap button**. Left-click the button for settings, right-click it for Test.
 - **Color mobs' health by threat in a group**, and **Your role:** Automatic, Tank, or Healer or damage.
 - **Start over:** reset the positions, the whole layout, or this spec's lists.
+- **About:** your AyaUI version, and where to send bugs and ideas.
 
 ### Bars
 
@@ -102,7 +103,9 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 - **During a fight** the game locks the target and focus boxes. Changes to those, the timers and the buff row follow when it's over.
 - AyaUI's own text is in English only.
 
-If something is wrong or missing, please include your class, your spec and what `/aya check` prints.
+## Bugs and ideas
+
+Found a bug or have an idea? Write to **ayaui.support@gmail.com**, or open an issue on [GitHub](https://github.com/Ayaguasca/AyaUI/issues). For a bug, please include your class, your spec, what `/aya check` prints, and a screenshot if something looks wrong.
 
 ## Credits
 

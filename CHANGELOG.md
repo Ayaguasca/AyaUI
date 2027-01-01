@@ -2,6 +2,12 @@
 
 Every version of AyaUI, newest first. Versions before 1.3.0 were private test versions and aren't available for download.
 
+## 1.6.0 - 2027-01-01
+
+- The General page now shows the version number, and where to send bugs and ideas: ayaui.support@gmail.com or the GitHub issues page. Click an address and press Ctrl+C to copy it.
+- Fixed: on the General, Cooldowns and Profiles pages, some help text ran into the line below it.
+- The patch notes on CurseForge and GitHub now list every version, newest first.
+
 ## 1.5.0 - 2026-12-30
 
 - Magic buffs on enemies, the ones a dispel, Purge or Spellsteal can take, now come first and have a thick purple edge. You can turn this off on the Timers page.

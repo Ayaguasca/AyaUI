@@ -13,7 +13,7 @@ A compact HUD for **World of Warcraft: Forever** that puts what you need in a fi
 - [Commands](#commands)
 - [Works with](#works-with)
 - [Known limits](#known-limits)
-- [Reporting a problem](#reporting-a-problem)
+- [Bugs and ideas](#bugs-and-ideas)
 
 ## What you see
 
@@ -84,6 +84,8 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 - **Reset positions** puts every piece back where it started.
 - **Reset layout** resets everything in the current layout: places, sizes, opacity, colors and fonts.
 - **Reset lists** resets this spec's bars, cooldowns, debuffs and buffs.
+
+**About** shows your AyaUI version and where to send bugs and ideas. Click an address and press Ctrl+C to copy it.
 
 ### Bars
 
@@ -256,9 +258,11 @@ You can open the settings in combat. Your bars, opacity, colors and cooldown ico
 - **Spell lists may have gaps.** The game keeps changing. If something is missing or wrong, please report it.
 - AyaUI's own text is in English only.
 
-## Reporting a problem
+## Bugs and ideas
 
-Open an issue and include:
+[Open an issue](https://github.com/Ayaguasca/AyaUI/issues), or write to [ayaui.support@gmail.com](mailto:ayaui.support@gmail.com). Issues are public, so others can see what's known and add to it. Both addresses are also on the General page of the settings.
+
+For a bug, please include:
 
 1. Your class and spec, and what you expected to see.
 2. What `/aya check` prints. It lists the buffs on you, so do this while the missing one is up, out of combat.
