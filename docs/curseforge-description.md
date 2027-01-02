@@ -65,7 +65,7 @@ AyaUI picks your spec from your talents. Every spec starts with its own list of 
 - **Quick styles:** Clean, Soft, Glossy or Ornate in one click.
 - **Bar texture, border, font and text size.** Textures and fonts shared by your other addons show up too.
 - **Numbers:** number, percent, total, or a mix, separately for your bars and for the boxes.
-- **Colors** for every bar, and for casts you can and can't interrupt.
+- **Colors** for every bar, for enemies' and friends' health, and for casts you can and can't interrupt.
 
 ### Cooldowns
 

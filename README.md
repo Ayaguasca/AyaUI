@@ -99,7 +99,7 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 | Target and focus boxes: Width | 80 to 300. | 150 |
 | Health height, Their mana, energy or rage height, Cast bar height | Sizes inside the target and focus boxes. | 14, 10 and 10 |
 | Space from your bars | How far the boxes and the cooldown icons sit from your bars, 0 to 80. | 10 |
-| Class colors on players | Players get their class color. Off, friends are green and enemies red. | On |
+| Class colors on players | Players get their class color. Off, they use the enemy and friend colors from the Style page. | On |
 | Their targets too | The slim bars that show who your target and focus are targeting. Gold edge: it's you. | On |
 | Their mana, energy or rage | A slim bar under their health. Many mobs have none of these: then the bar is hidden and its space stays empty. | On |
 | Names above the health bar | The level and name get a line of their own, so long names fit. Off, they share the health bar with the numbers. | On |
@@ -128,7 +128,7 @@ Most lists work the same way: click a line to turn it on or off, and drag it or 
 | Text size | 8 to 20. | 11 |
 | Numbers on your bars | Number and percent, Number, Percent, Number / total, or Number / total and percent. Energy and rage never show a percent. | Number and percent |
 | Numbers on target and focus | The same choices for the boxes. | Number and percent |
-| Colors | Click a color to change it: health, your class's own bars, and casts you can and can't interrupt. Mana, energy and rage are there for every class, because they also color your target and focus. | |
+| Colors | Click a color to change it: health, your class's own bars, and casts you can and can't interrupt. Mana, energy and rage are there for every class, because they also color your target and focus. Enemies' and friends' health color the target and focus boxes and their targets, unless class colors or threat colors apply. | |
 
 Textures and fonts that your other addons share show up in the lists too.
 

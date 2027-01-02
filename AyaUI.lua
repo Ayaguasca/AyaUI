@@ -20,7 +20,7 @@ local COMBO = Enum and Enum.PowerType and Enum.PowerType.ComboPoints or 4
 local MAX_COMBO = 5
 local MAX_ECLIPSE = 4
 
-local ENEMY, FRIEND = { 0.70, 0.18, 0.15 }, { 0.20, 0.55, 0.25 }
+local HARM = { 0.70, 0.18, 0.15 }        -- the edge of debuffs on you
 
 ns.PRESETS = {
   { name = "Clean", texture = "Flat", border = "Thin" },
@@ -1064,7 +1064,7 @@ local function LayoutBoxes()
     if boxSize.name > 0 then box.swords:SetPoint("BOTTOMRIGHT", box.health, "TOPRIGHT", 1, 1)      -- at the end of the name
     else box.swords:SetPoint("RIGHT", box.health, "LEFT", -1, 0) end
     box.health:SetSize(width, healthH)
-    StyleBar(box.health, ENEMY, healthH)
+    StyleBar(box.health, db.colors.enemy, healthH)
     if box.killSpot then                                -- above the box, clear of your timers
       box.killSpot:SetSize(24, 24)
       box.killSpot:ClearAllPoints()
@@ -1099,7 +1099,7 @@ end
 
 -- Players get their class color, friend or enemy. Everything else is red or green.
 local function BoxColor(unit)
-  local plain = UnitCanAttack("player", unit) and ENEMY or FRIEND
+  local plain = UnitCanAttack("player", unit) and db.colors.enemy or db.colors.friend
   if db.classColors and UnitIsPlayer(unit) then
     local _, class = UnitClass(unit)
     return ClassColor(class) or plain
@@ -1531,7 +1531,7 @@ local function LayoutHarm()
       maxFrameCount = db.harmMax,
       candidateFilters = filters,
       layout = layout,
-      initializeFrame = function(button) Try("debuff icon", DressAuraButton, harm.buttons, button, size, ENEMY[1], ENEMY[2], ENEMY[3]) end,
+      initializeFrame = function(button) Try("debuff icon", DressAuraButton, harm.buttons, button, size, HARM[1], HARM[2], HARM[3]) end,
     })
     harm.auras = c
   end
@@ -1543,7 +1543,7 @@ local function LayoutHarm()
   for _, entry in ipairs(harm.buttons) do SizeAuraButton(entry, size) end
   local shown = {}
   for i = 1, db.harmOn and math.min(db.harmMax, #HARM_SAMPLES) or 0 do shown[i] = HARM_SAMPLES[i] end
-  LayoutSamples(harm.samples, harm.frame, shown, size, ENEMY[1], ENEMY[2], ENEMY[3], function(s, offset)
+  LayoutSamples(harm.samples, harm.frame, shown, size, HARM[1], HARM[2], HARM[3], function(s, offset)
     s:ClearAllPoints()
     s:SetPoint("BOTTOMRIGHT", harm.frame, "BOTTOMRIGHT", -offset, 0)
   end)
@@ -1893,7 +1893,7 @@ end
 
 local function LayoutTot(tot)
   tot:SetSize(math.min(100, db.boxWidth - 32), TOT_H)       -- the right end is for the kill marker
-  StyleBar(tot.bar, ENEMY, 7)                            -- 7: too slim for the ornate border
+  StyleBar(tot.bar, db.colors.enemy, 7)                            -- 7: too slim for the ornate border
   tot.bar.back:SetColorTexture(0.07, 0.07, 0.08, 0.9)
   SetFont(tot.name, math.max(8, math.min(db.textSize - 1, 11)))
   tot:SetShown(db.totOn)
@@ -1931,7 +1931,7 @@ local function PreviewTot(tot, t)
   local you = t % 8 >= 4
   tot:SetAlpha(1)
   tot.name:SetText(you and (UnitName("player")) or tot.box.label .. "'s target")
-  local c = db.classColors and ClassColor(you and ns.classToken or "WARRIOR") or you and FRIEND or ENEMY
+  local c = db.classColors and ClassColor(you and ns.classToken or "WARRIOR") or you and db.colors.friend or db.colors.enemy
   tot.bar:SetStatusBarColor(c[1], c[2], c[3])
   tot.bar:SetMinMaxValues(0, 1)
   tot.bar:SetValue(0.8)
@@ -2050,7 +2050,7 @@ local function Preview(now)
     if canKick then ShowNumber(box.hp, db.boxText, 2840, 4369, 65) else ShowNumber(box.hp, db.boxText, 111000, 123333, 90) end
     box.health:SetMinMaxValues(0, 1)
     box.health:SetValue(canKick and 0.65 or 0.9)
-    local look = db.classColors and ClassColor(friend and "WARRIOR" or canKick and "MAGE" or "PRIEST") or friend and FRIEND or ENEMY
+    local look = db.classColors and ClassColor(friend and "WARRIOR" or canKick and "MAGE" or "PRIEST") or friend and db.colors.friend or db.colors.enemy
     if mob then look = THREAT[STEPS[math.floor(t / 2) % #STEPS + 1]] end
     box.health:SetStatusBarColor(look[1], look[2], look[3])
     local caster = canKick and not friend

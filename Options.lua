@@ -670,10 +670,12 @@ local function Style(p)
   for _, c in ipairs(ns.class.COLORS) do
     if c[2] ~= "mana" and c[2] ~= "energy" and c[2] ~= "rage" then list[#list + 1] = c end
   end
+  list[#list + 1] = { "Enemies' health", "enemy" }
+  list[#list + 1] = { "Friends' health", "friend" }
   list[#list + 1] = { "Cast: can interrupt", "cast" }
   list[#list + 1] = { "Cast: can't interrupt", "noKick" }
   for i, c in ipairs(list) do Swatch(p, c[1], RIGHT, 12 + i * 26, c[2]) end
-  Note(p, "Mana, energy and rage are also for your target and focus.", RIGHT, 46 + #list * 26)
+  Note(p, "Mana, energy and rage are also for your target and focus. Class and threat colors replace the enemy and friend ones while they're on.", RIGHT, 46 + #list * 26)
 end
 
 local function Cooldowns(p)

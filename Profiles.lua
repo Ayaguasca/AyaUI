@@ -28,6 +28,7 @@ local DEFAULTS = {
     combo = { 0.85, 0.65, 0.15 }, full = { 0.90, 0.12, 0.12 }, energy = { 0.45, 0.25, 0.80 }, snd = { 0.95, 0.55, 0.15 },
     rage = { 0.80, 0.25, 0.10 }, swing = { 0.90, 0.90, 0.90 }, offhand = { 0.60, 0.60, 0.60 }, ranged = { 0.30, 0.70, 0.95 },
     cast = { 0.90, 0.60, 0.10 }, noKick = { 0.45, 0.45, 0.45 },
+    enemy = { 0.70, 0.18, 0.15 }, friend = { 0.20, 0.55, 0.25 },       -- health in the target and focus boxes
   },
   cdSize = 22, cdAlways = false, cdFlash = true,
   debuffSize = 20, debuffSide = "Below",
