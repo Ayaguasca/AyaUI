@@ -86,6 +86,7 @@ ns.CLASSES.ROGUE = {
     { "Main hand", "swing" }, { "Off hand", "offhand" }, { "Ranged", "ranged" },
   },
 
+  sap = 6770,                            -- gets an icon on the boxes while you're stealthed
   controlSamples = { 408, 853 },         -- Kidney Shot, Hammer of Justice
   controlText = "including Kidney Shot, Gouge, Blind and Sap",
 

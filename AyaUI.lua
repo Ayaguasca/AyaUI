@@ -8,7 +8,7 @@
 -- does either without checking first.
 
 local ADDON, ns = ...
-ns.VERSION = "1.7.0"
+ns.VERSION = "1.8.0"
 
 local MEDIA = "Interface\\AddOns\\AyaUI\\Media\\"
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -955,6 +955,15 @@ end
 -- our HUDs ever runs on a character.
 local HEALTH_NAMES = { target = "MyHUDTarget", focus = "MyHUDFocus" }
 
+-- Crossed swords: they're in combat.
+local function NewSwords(parent)
+  local t = parent:CreateTexture(nil, "OVERLAY")
+  t:SetTexture("Interface\\CharacterFrame\\UI-StateIcon")
+  t:SetTexCoord(0.5, 1, 0, 0.484)
+  t:Hide()
+  return t
+end
+
 local function BuildBox(unit, label)
   local box = CreateFrame("Frame", nil, base)
   box.unit, box.label = unit, label
@@ -969,6 +978,7 @@ local function BuildBox(unit, label)
   box.name = NewText(box.health, "LEFT")
   box.name:SetJustifyH("LEFT")
   box.name:SetWordWrap(false)
+  box.swords = NewSwords(box)
   box.power = NewBar(box)
   box.power.text = NewText(box.power, "RIGHT", -4)
   -- the second one is only used by the test and move previews
@@ -1035,6 +1045,7 @@ local function LayoutBoxes()
   end
   if not boxSize then return end                         -- logged in during a fight
   local width, healthH, castH, drop = boxSize.width, boxSize.health, boxSize.cast, boxSize.drop
+  local swords = BoxFont() + 4
   for _, box in ipairs(boxes) do
     box.health:ClearAllPoints()
     box.health:SetPoint("TOPLEFT", box, "TOPLEFT", 0, -boxSize.name)
@@ -1042,12 +1053,16 @@ local function LayoutBoxes()
     box.name:ClearAllPoints()
     if boxSize.name > 0 then                            -- a line of their own, as wide as the box
       box.level:SetPoint("BOTTOMLEFT", box.health, "TOPLEFT", 1, 2)
-      box.name:SetPoint("RIGHT", box.health, "TOPRIGHT", -1, boxSize.name / 2)
+      box.name:SetPoint("RIGHT", box.health, "TOPRIGHT", db.combatIcon and -swords - 1 or -1, boxSize.name / 2)
     else
       box.level:SetPoint("LEFT", box.health, "LEFT", 4, 0)
       box.name:SetPoint("RIGHT", box.hp, "LEFT", -4, 0)
     end
     box.name:SetPoint("LEFT", box.level, "RIGHT", 4, 0)
+    box.swords:ClearAllPoints()
+    box.swords:SetSize(swords, swords)
+    if boxSize.name > 0 then box.swords:SetPoint("BOTTOMRIGHT", box.health, "TOPRIGHT", 1, 1)      -- at the end of the name
+    else box.swords:SetPoint("RIGHT", box.health, "LEFT", -1, 0) end
     box.health:SetSize(width, healthH)
     StyleBar(box.health, ENEMY, healthH)
     if box.killSpot then                                -- above the box, clear of your timers
@@ -1185,6 +1200,63 @@ local function UpdateCast(box, restart)
   cast:Show()
 end
 
+-- Nil when the game won't say.
+local function InCombat(unit)
+  local fights = UnitAffectingCombat(unit)
+  if Secret(fights) then return nil end
+  return fights and true or false
+end
+
+---------------------------------------------------------------------------
+-- Sap, for a stealthed rogue: bright when it can work, gray while they're in combat, and a green
+-- edge when you're close enough.
+---------------------------------------------------------------------------
+local sap = { HUMANOID = 7 }
+
+function sap.Build(box)
+  local f = CreateFrame("Frame", nil, box)
+  f.edge = f:CreateTexture(nil, "BACKGROUND")
+  f.edge:SetPoint("TOPLEFT", -2, 2)
+  f.edge:SetPoint("BOTTOMRIGHT", 2, -2)
+  f.icon = f:CreateTexture(nil, "ARTWORK")
+  f.icon:SetAllPoints()
+  f.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+  f.swords = NewSwords(f)
+  f.swords:SetPoint("TOPLEFT", 3, -3)
+  f.swords:SetPoint("BOTTOMRIGHT", -3, 3)
+  f:Hide()
+  box.sap = f
+end
+
+-- Beside the box, under whatever else can sit there.
+function sap.Layout(box)
+  local f, down = box.sap, 0
+  if db.debuffSide == "Right" then down = db.debuffSize + 6 end
+  if db.controlOn and (db.debuffSide ~= "Right" or db.debuffsUnder) then down = down + db.controlSize + 6 end
+  f:SetSize(db.controlSize, db.controlSize)
+  f:ClearAllPoints()
+  f:SetPoint("TOPLEFT", box, "TOPRIGHT", 7, -down)
+  f.icon:SetTexture(SpellIcon(ns.class.sap))
+end
+
+function sap.Paint(f, ready, near)
+  f.icon:SetDesaturated(not ready)
+  f.icon:SetAlpha(ready and 1 or 0.6)
+  f.swords:SetShown(not ready)
+  if ready and near then f.edge:SetColorTexture(0.20, 0.90, 0.25, 1) else f.edge:SetColorTexture(0, 0, 0, 0.9) end
+  f:Show()
+end
+
+function sap.Update(box)
+  local f, unit = box.sap, box.unit
+  local rank = db.sapIcon and IsStealthed() and KnownSpell(ns.class.sap)
+  if not rank or not UnitCanAttack("player", unit) or UnitIsDead(unit) then f:Hide() return end
+  local _, kind = UnitCreatureType(unit)
+  if Has(kind) and not Secret(kind) and kind ~= sap.HUMANOID then f:Hide() return end
+  local near = C_Spell.IsSpellInRange(rank, unit)
+  sap.Paint(f, not InCombat(unit), not Secret(near) and near == true)
+end
+
 -- Many mobs have no mana, energy or rage. Then the bar is gone, but its space stays, so nothing jumps.
 local function ColorPower(bar, kind)
   if bar.shows == kind then return end
@@ -1229,6 +1301,8 @@ local function UpdateBox(box, newUnit)
   local c = ThreatColor(unit) or BoxColor(unit)
   box.health:SetStatusBarColor(c[1], c[2], c[3])
   UpdateBoxPower(box)
+  box.swords:SetShown(db.combatIcon and InCombat(unit) == true)
+  if box.sap then sap.Update(box) end
   UpdateCast(box, newUnit)
 end
 
@@ -1980,6 +2054,8 @@ local function Preview(now)
     if mob then look = THREAT[STEPS[math.floor(t / 2) % #STEPS + 1]] end
     box.health:SetStatusBarColor(look[1], look[2], look[3])
     local caster = canKick and not friend
+    box.swords:SetShown(db.combatIcon and not canKick)
+    if box.sap then if db.sapIcon then sap.Paint(box.sap, canKick, true) else box.sap:Hide() end end
     box.power:SetAlpha(1)
     ColorPower(box.power, caster and MANA or RAGE)
     box.power:SetMinMaxValues(0, 100)
@@ -2272,6 +2348,12 @@ function ns.Apply()
   if not locked and not Try("clickable icons", LayoutClicks) then clickable = false end
   Try("position", ns.Place)
   Try("boxes", LayoutBoxes)
+  if ns.class.sap then
+    for _, box in ipairs(boxes) do
+      if not box.sap then sap.Build(box) end
+      Try("Sap icon", sap.Layout, box)
+    end
+  end
   if not locked then
     if not Try("debuff timers", LayoutDebuffs) then ccState = "failed" end
     Try("your buffs", LayoutMine)

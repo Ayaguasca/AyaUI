@@ -827,6 +827,14 @@ local function Timers(p)
     function() return ns.db.controlOn end, function(v) ns.db.controlOn = v end)
   Note(p, "Yours come first, " .. ns.class.controlText .. ". Orange edge.", LEFT, 360)
   Slider(p, "Control icon size", RIGHT, 352, 1, "controlSize")
+  Heading(p, "Combat", RIGHT, 396)
+  Checkbox(p, "Crossed swords while they're in combat", RIGHT, 416,
+    function() return ns.db.combatIcon end, function(v) ns.db.combatIcon = v end)
+  if ns.class.sap then
+    Checkbox(p, "Sap icon while you're stealthed", RIGHT, 440,
+      function() return ns.db.sapIcon end, function(v) ns.db.sapIcon = v end)
+    Note(p, "Bright: you can Sap. Gray: they're in combat. Green edge: close enough.", RIGHT, 462)
+  end
   Heading(p, "Arrangement", LEFT, 396)
   Checkbox(p, "Cast bar below the timers and buffs", LEFT, 416,
     function() return ns.db.castBelow end, function(v) ns.db.castBelow = v end)

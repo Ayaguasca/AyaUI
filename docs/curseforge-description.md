@@ -14,6 +14,7 @@ For a bug, please include your class, your spec, what `/aya check` prints, and a
 - **Cooldown icons:** abilities, racials, trinkets, potions and any item you add. Place each one on a grid, and make the ones you want clickable.
 - **Target and focus boxes:** level, name, health, mana, energy or rage, and a cast bar that shows whether you can interrupt.
 - **Timers on enemies:** your debuffs, their short buffs (purple edge if they can be dispelled or stolen), and stuns, fears, roots and silences from anyone.
+- **Combat and Sap:** crossed swords when your target or focus is in combat. A stealthed rogue also sees whether Sap can work.
 - **Who they're targeting:** a slim bar above each box, with a gold edge when it's you.
 - **Buffs on you:** your procs and defensives, plus heals and shields from other players.
 - **Debuffs on you:** boss debuffs, crowd control and Recently Bandaged, all of them or only the ones from bosses.

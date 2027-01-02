@@ -2,6 +2,11 @@
 
 Every version of AyaUI, newest first. Versions before 1.3.0 were private test versions and aren't available for download.
 
+## 1.8.0 - 2027-01-02
+
+- The target and focus boxes now show crossed swords while that unit is in combat. You can turn this off on the Timers page.
+- Rogues: while you're stealthed, a Sap icon shows beside the target and focus boxes. It's bright when they're out of combat, gray when they're in combat, and gets a green edge when you're close enough. It hides on creatures the game says aren't humanoid.
+
 ## 1.7.0 - 2027-01-01
 
 - The target and focus boxes now show their mana, energy or rage, in a slim bar under the health bar. You can turn it off or change its height on the Bars page. It uses your own colors, and the same numbers as the boxes' health.

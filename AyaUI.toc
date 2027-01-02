@@ -3,7 +3,7 @@
 ## Notes: A compact HUD for every class: your bars, target and focus boxes, timers and cooldowns. Off on each character until you type /aya.
 ## Author: Ayaguasca
 ## IconTexture: Interface\AddOns\AyaUI\Media\icon
-## Version: 1.7.0
+## Version: 1.8.0
 ## X-License: All Rights Reserved
 ## X-Curse-Project-ID: 1913625
 ## OptionalDeps: PocketsHUD

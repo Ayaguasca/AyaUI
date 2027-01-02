@@ -21,6 +21,7 @@ A compact HUD for **World of Warcraft: Forever** that puts what you need in a fi
 - **Cooldown icons.** Your abilities, trinkets, potions and any item you add. By default an icon appears when it goes on cooldown and flashes when it's ready again. You choose where each one sits, and you can make icons clickable.
 - **Target and focus boxes.** Name, level, health, mana, energy or rage, and a cast bar. The cast bar's color tells you whether you can interrupt.
 - **Timers on enemies.** Your own debuffs, the enemy's short buffs (blue edge, or purple if they can be dispelled), and stuns, fears, roots and silences from anyone (orange edge).
+- **Combat and Sap.** Crossed swords show when your target or focus is in combat. A stealthed rogue also sees whether Sap can work.
 - **Who they're targeting.** A slim bar above each box, with a gold edge when it's you.
 - **Buffs on you.** Your procs and defensives, plus heals and shields from other players, in a row above your bars.
 - **Debuffs on you.** Boss debuffs, crowd control and Recently Bandaged, at the right end of that row.
@@ -170,6 +171,8 @@ Clickable icons are always visible. While you have at least one, the game locks 
 | Only short ones (2 minutes or less) | Keeps shields, heals and defensives and skips long buffs. | On |
 | Enemy buffs: Size | 10 to 40. | 18 |
 | Most to show at once | 1 to 12. | 3 (rogue: 6) |
+| Crossed swords while they're in combat | A small icon at the end of their name. | On |
+| Sap icon while you're stealthed | Rogues only. Bright: they're out of combat, so Sap can work. Gray: they're in combat. Green edge: you're close enough. It hides on creatures the game says aren't humanoid. It can't see immunities. | On |
 | Cast bar below the timers and buffs | Off, the cast bar sits right under their health, mana, energy or rage. | On |
 | Enemy buffs on a line of their own | Off, they share a line with your timers. | Off (rogue: on) |
 | Timers on the right go under the control | When your timers are on the right side, they line up under the crowd control icons. | Off (rogue: on) |

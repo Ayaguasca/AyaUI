@@ -20,6 +20,7 @@ local DEFAULTS = {
   barText = "Number and percent", boxText = "Number and percent",
   nameAbove = true,                     -- level and name on a line above the health bar, or inside it
   boxPower = true, boxPowerH = 10,      -- their mana, energy or rage, under their health
+  combatIcon = true, sapIcon = true,    -- crossed swords while they're in combat; Sap while you're stealthed
   castBelow = true,                     -- health, then timers and buffs, then the cast bar
   texture = "Flat", border = "Thin", font = "Game font", textSize = 11,
   colors = {
